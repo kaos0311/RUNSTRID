@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { apiDelete, apiGet, apiPost } from "@/lib/api";
-import { errorText, SAVE_KEY, useSave } from "@/lib/save";
+import { errorText, profileSlot, SAVE_KEY, setProfileSlot, slotted, useSave } from "@/lib/save";
+import { Input } from "@/components/ui/input";
 import { SAVE_VERSION } from "@/game/data/config";
 import type { BackupInfo, GameSave } from "@/game/types";
 
@@ -18,16 +19,23 @@ export default function Chronicle() {
   const qc = useQueryClient();
   const fileRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
-  const backups = useQuery({ queryKey: BACKUPS_KEY, queryFn: () => apiGet<BackupInfo[]>("/save/backups") });
+  const [keyInput, setKeyInput] = useState("");
+  const switchProfile = () => {
+    if (!setProfileSlot(keyInput.trim())) return toast.error("Profile keys use lowercase letters, digits, - or _ (max 32).");
+    setKeyInput("");
+    qc.invalidateQueries();
+    toast.success("Switched profile on this browser.");
+  };
+  const backups = useQuery({ queryKey: BACKUPS_KEY, queryFn: () => apiGet<BackupInfo[]>(slotted("/save/backups")) });
 
   const done = (msg: string) => (s: GameSave | void) => {
     qc.setQueryData(SAVE_KEY, s ?? null);
     qc.invalidateQueries({ queryKey: BACKUPS_KEY });
     toast.success(msg);
   };
-  const importM = useMutation({ mutationFn: (s: unknown) => apiPost<GameSave>("/save/import", s), onSuccess: done("Save imported. Previous save backed up."), onError: (e) => toast.error(`Import rejected: ${errorText(e)}`) });
-  const restoreM = useMutation({ mutationFn: (id: string) => apiPost<GameSave>(`/save/backups/${id}/restore`), onSuccess: done("Backup restored."), onError: (e) => toast.error(errorText(e)) });
-  const resetM = useMutation({ mutationFn: () => apiDelete<void>("/save"), onSuccess: done("Saga reset. A backup was kept."), onError: (e) => toast.error(errorText(e)) });
+  const importM = useMutation({ mutationFn: (s: unknown) => apiPost<GameSave>(slotted("/save/import"), s), onSuccess: done("Save imported. Previous save backed up."), onError: (e) => toast.error(`Import rejected: ${errorText(e)}`) });
+  const restoreM = useMutation({ mutationFn: (id: string) => apiPost<GameSave>(slotted(`/save/backups/${id}/restore`)), onSuccess: done("Backup restored."), onError: (e) => toast.error(errorText(e)) });
+  const resetM = useMutation({ mutationFn: () => apiDelete<void>(slotted("/save")), onSuccess: done("Saga reset. A backup was kept."), onError: (e) => toast.error(errorText(e)) });
 
   const exportSave = () => {
     if (!save.data) return;
@@ -72,6 +80,16 @@ export default function Chronicle() {
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} data-testid="import-save-file-input" />
           </div>
           <p className="text-[11px] text-ash">Imports are validated by the server (version, unique copy identities, deck references). Your current save is backed up before any import, restore or reset.</p>
+          <div className="knot-divider" />
+          <div className="space-y-2" data-testid="profile-key-panel">
+            <div className="rune-label">This browser's profile key</div>
+            <code className="block text-xs text-gold break-all" data-testid="profile-key-value">{profileSlot()}</code>
+            <p className="text-[11px] text-ash">Each browser has its own profile. This key is not a password — keep an export as your real backup.</p>
+            <div className="flex gap-2">
+              <Input className="h-8" placeholder="Use another profile key" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} data-testid="profile-key-input" />
+              <Button size="sm" variant="outline" onClick={switchProfile} disabled={!keyInput.trim()} data-testid="profile-key-switch-button">Switch</Button>
+            </div>
+          </div>
           <div className="knot-divider" />
           <Button variant="destructive" onClick={() => setConfirmReset(true)} disabled={!save.data} data-testid="reset-save-button"><Trash2 className="size-4" /> Reset saga</Button>
         </section>

@@ -1,40 +1,47 @@
 # Test Results — actual runs
 
-Run on 2026-12-11 (UTC) in the development pod.
+Latest run: Milestone 1A, 2026-12-11 (UTC). Previous Milestone 1 results are preserved in git tag
+`milestone-1-baseline`.
 
 ## Frontend engine — Vitest (`cd frontend && yarn test`)
-**3 files, 44 tests, 44 passed, 0 failed.**
+**5 files, 60 tests, 60 passed, 0 failed.**
+- combat.test.ts (20) — setup settings, deck size, determinism, rune, battlefield cap, turn order,
+  Swift/summoning sickness, Guard, damage & kill credit, Ranged, Hearth victory, hand burn at 8,
+  fatigue, Draugr, turn-limit draw, ability cost/once-per-turn/cooldown, Rally, concession regression.
+- rules.test.ts (18) — starter identity, no rarity field, JSON round-trip, XP→level, duplicate
+  independence, specialization/oath permanence, saga title, cosmetics stat-neutral, net-stat sidegrade
+  check (**proxy only — simulation shows it does not guarantee value neutrality, see BALANCE_REGISTER**),
+  Duality/Trinity eligibility, Trinity replacement, deck report, deck validation, local rarity.
+- mimir.test.ts (6) — fair view, hidden-info invariance, novice abilities, adaptation, AI-vs-AI termination.
+- integrity.test.ts (14, new in 1A) — formation removal, cooldown not reset by re-forming, 4th/5th units
+  cannot amplify, abilities inside formations, per-copy eligibility, max two disjoint formations,
+  one instance per formation, concession awards nothing, deploy-and-concede loops, undeployed copies,
+  threshold-exact single awards, rarity signature exclusions, population counts, server constants sync.
+- harness.test.ts (2, new) — invariant checker detects corruption; batches reproducible.
 
-combat.test.ts (20): prototype settings (25 Hearth, hands, rune 1) · rejects non-30 decks ·
-deterministic per seed · spends Rune Power without mutating input · rejects unaffordable cards ·
-five-unit battlefield · out-of-turn rejection · summoning sickness / Swift · Guard targeting ·
-damage exchange, death, kill credit · Ranged no retaliation · Hearth 0 ends battle · hand-limit burn
-at 8 · escalating fatigue · Draugr revives once · turn-limit draw · ability cost, once-per-turn and
-cooldown · Rally buffs others only · helper sanity · concede grants no survival credit.
+Original Milestone 1 failures (2, test-setup errors) — documented in MILESTONE_1A_AAR.md §1.
 
-rules.test.ts (18): 40 unique copies / 16 identities / exact counts · unproven start, no rarity field ·
-JSON round-trip · XP→level · duplicate independence · specialization L2 + permanent · saga title at L4 ·
-cosmetics earned & stat-neutral · all mods are sidegrades · GUÐBAND L3 + once only · undeveloped →
-Individual · Duality L2 · Trinity L3 + spec + oath + shared pantheon · Trinity replaces Duality, no
-overlap, ≤3 members · single formation bonus in combat · deck report reasons · deck validation ·
-local rarity from real configurations.
+## Mutation checks (1A)
+Overlapping formations → 2 ÆTT tests fail · Guard ignored → Guard test fails · concession rewarded →
+3 concession tests fail. All restored; full suite 60/60 afterwards.
 
-mimir.test.ts (6): view excludes opponent hand/deck · decisions invariant to hidden info · novice
-never uses abilities · adaptation from public attacks only · HUGINN AI-vs-AI (15 games × 3 difficulties)
-always terminates within turn limit · full 30-card player battle playable to the end.
+## Backend — pytest (`cd backend && pytest`)
+**8 passed, 0 failed.** Rules (permanence, removal, duplicates, integrity) · API lifecycle · import /
+backup / restore · **new:** plausibility rejections (8 cases + 1 valid) · oath survives import, restore
+and reset · profile slot isolation.
 
-Two tests failed on first authoring; both were test-setup errors (a Shieldmaiden correctly died;
-a test spent 11 rune with 10 available). The tests were corrected; the engine was not changed.
+## Static checks
+`yarn typecheck` passed · `yarn lint` 0 errors / 4 warnings · `yarn build` passed (chunk > 500 kB warning).
 
-## Backend persistence — pytest (`cd backend && pytest`)
-**5 passed, 0 failed.** affiliation change & card removal rejected · duplicate copies independent ·
-integrity rejects bad deck refs / duplicate ids · API lifecycle (404 → create → 409 stale → develop →
-422 on affiliation change) · import validation, backup, restore, 404 on unknown backup.
+## HUGINN
+100,000 / 100,000 battles, 0 invalid states, 0 exceptions, 0 loops — `reports/huginn/SUMMARY.md`.
 
-## Typecheck
-`yarn typecheck` (tsc -b) — passed, 0 errors.
-
-## Browser pass (public preview URL)
-Begin saga → 40 copies shown → battle vs Novice for several turns → concede → result dialog with real
-per-copy XP/accomplishments → collection card detail (history, LOCAL rarity) → deck builder 30/30 with
-formation report. Only console error: expected 404 from `GET /api/save` before a saga exists.
+## Browser (public preview URL)
+1. New saga → new 30-card deck built & saved → full battle **won** vs Novice (per-copy XP, level-ups,
+   accomplishments) → reload: battles=1 wins=1, same profile key → conceded battle: no development awarded.
+2. Natural **loss** vs Jarl → import crafted developed save → impossible import rejected (422, reason
+   shown) → non-JSON rejected → Týr oath sworn via UI, options removed → Iron Bloodline "Eligible",
+   United by Oath "replaced by The Iron Bloodline" → backup "before import" restored → mobile 390 px
+   menu and battle (no page overflow) → second browser context gets a different key and a fresh saga.
+3. Precise re-check of invalid-import messaging (HTTP 422 body + toasts).
+No unexpected HTTP ≥ 400 or console errors in any run.

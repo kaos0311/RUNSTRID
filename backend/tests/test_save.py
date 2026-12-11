@@ -28,6 +28,12 @@ def make_save(n=4):
     }
 
 
+def develop(card, level, xp, **dev):
+    card["development"].update(level=level, xp=xp, **dev)
+    card["record"].update(battles=3, played=3)
+    return card
+
+
 @pytest.fixture
 def slot(client):
     s = f"t{uuid.uuid4().hex[:12]}"
@@ -77,7 +83,7 @@ def test_api_save_lifecycle(client, slot):
     assert client.put("/save", params=p, json=stale).status_code == 409
 
     dev = copy.deepcopy(saved)
-    dev["cards"][0]["development"].update(level=3, xp=60, affiliation="tyr")
+    develop(dev["cards"][0], 3, 60, affiliation="tyr")
     r2 = client.put("/save", params=p, json=dev)
     assert r2.status_code == 200 and r2.json()["revision"] == 2
 
@@ -106,3 +112,59 @@ def test_api_import_export_and_backup_restore(client, slot):
     assert restored.status_code == 200
     assert [c["id"] for c in restored.json()["cards"]] == [c["id"] for c in first["cards"]]
     assert client.post("/save/backups/nope/restore", params=p).status_code == 404
+
+
+def test_plausibility_rejects_impossible_progress():
+    cases = [
+        lambda c: c["development"].update(level=5, xp=0),                       # level/XP mismatch
+        lambda c: develop(c, 1, 0, affiliation="thor"),                          # oath below level 3
+        lambda c: develop(c, 2, 25, specialization="dragonlord"),                # unknown specialization
+        lambda c: develop(c, 3, 60, saga_title="Ragnar the Oathbearer"),         # title below level 4
+        lambda c: c["accomplishments"].append({"id": "victor", "earned_at": NOW}),  # unsupported award
+        lambda c: c["record"].update(wins=4, battles=1, played=1),               # wins > battles
+        lambda c: c["development"].update(level=2, xp=30),                       # XP without battles
+        lambda c: c.update(base_id="odin_allfather"),                            # unknown card
+    ]
+    for mutate in cases:
+        s = make_save()
+        mutate(s["cards"][0])
+        assert integrity_errors(GameSave(**s)), mutate
+    ok = make_save()
+    develop(ok["cards"][0], 3, 60, specialization="raider", affiliation="thor")
+    ok["cards"][0]["record"].update(kills=1)
+    ok["cards"][0]["accomplishments"].append({"id": "first_blood", "earned_at": NOW})
+    assert integrity_errors(GameSave(**ok)) == []
+
+
+def test_oath_survives_import_restore_and_reset(client, slot):
+    p = {"slot": slot}
+    first = client.put("/save", params=p, json=make_save()).json()           # rev 1, no oath
+    sworn = copy.deepcopy(first)
+    develop(sworn["cards"][0], 3, 60, affiliation="thor")
+    sworn = client.put("/save", params=p, json=sworn).json()
+    assert sworn["cards"][0]["development"]["affiliation"] == "thor"
+
+    tampered = copy.deepcopy(sworn)
+    tampered["cards"][0]["development"]["affiliation"] = "freyja"
+    r = client.post("/save/import", params=p, json=tampered)
+    assert r.status_code == 422 and any("permanent" in e for e in r.json()["detail"])
+
+    pre_oath = [b for b in client.get("/save/backups", params=p).json() if b["revision"] == 1][0]
+    r = client.post(f"/save/backups/{pre_oath['id']}/restore", params=p)
+    assert r.status_code == 422, "restoring a pre-oath backup must not erase a sworn affiliation"
+
+    assert client.delete("/save", params=p).status_code == 204
+    assert client.post("/save/import", params=p, json=tampered).status_code == 422
+    assert client.post("/save/import", params=p, json=sworn).status_code == 200
+
+
+def test_profiles_are_isolated_by_slot(client, slot):
+    other = slot + "b"
+    try:
+        client.put("/save", params={"slot": slot}, json=make_save(4))
+        client.put("/save", params={"slot": other}, json=make_save(6))
+        assert len(client.get("/save", params={"slot": slot}).json()["cards"]) == 4
+        assert len(client.get("/save", params={"slot": other}).json()["cards"]) == 6
+        assert client.get("/save", params={"slot": "BAD SLOT!"}).status_code == 422
+    finally:
+        client.delete("/save", params={"slot": other})

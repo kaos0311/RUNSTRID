@@ -1,0 +1,103 @@
+{
+  "scale": 0.02,
+  "id": "F2",
+  "group": "formations",
+  "label": "Duality-ready warband (L2): formations ON (A) vs OFF (B), identical decks",
+  "seed": 302,
+  "games": 100,
+  "completed": 100,
+  "winsA": 52,
+  "winsB": 48,
+  "draws": 0,
+  "firstWins": 78,
+  "secondWins": 22,
+  "turns": {
+    "avg": 19.66,
+    "median": 19,
+    "max": 38
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.6953053365120118,
+  "netHearthDamage": {
+    "toA": 14.6,
+    "toB": 14.67
+  },
+  "cards": {
+    "norse_spearman": {
+      "deployedGames": 129,
+      "deployments": 163,
+      "winsWhenDeployed": 66
+    },
+    "young_lagertha": {
+      "deployedGames": 159,
+      "deployments": 240,
+      "winsWhenDeployed": 84
+    },
+    "young_bjorn": {
+      "deployedGames": 177,
+      "deployments": 305,
+      "winsWhenDeployed": 90
+    },
+    "young_ivarr": {
+      "deployedGames": 161,
+      "deployments": 252,
+      "winsWhenDeployed": 74
+    },
+    "young_ubba": {
+      "deployedGames": 164,
+      "deployments": 245,
+      "winsWhenDeployed": 87
+    },
+    "norse_berserker": {
+      "deployedGames": 112,
+      "deployments": 143,
+      "winsWhenDeployed": 50
+    },
+    "norse_shieldmaiden": {
+      "deployedGames": 143,
+      "deployments": 244,
+      "winsWhenDeployed": 65
+    },
+    "young_hvitserkr": {
+      "deployedGames": 170,
+      "deployments": 274,
+      "winsWhenDeployed": 87
+    },
+    "young_ragnar": {
+      "deployedGames": 175,
+      "deployments": 303,
+      "winsWhenDeployed": 92
+    },
+    "young_sigurdr": {
+      "deployedGames": 141,
+      "deployments": 227,
+      "winsWhenDeployed": 69
+    },
+    "norse_archer": {
+      "deployedGames": 112,
+      "deployments": 139,
+      "winsWhenDeployed": 50
+    }
+  },
+  "formations": {
+    "strength_and_cunning": {
+      "activeGames": 34,
+      "winsWhenActive": 25
+    },
+    "brothers_in_arms": {
+      "activeGames": 36,
+      "winsWhenActive": 26
+    },
+    "united_by_oath": {
+      "activeGames": 41,
+      "winsWhenActive": 31
+    }
+  },
+  "ms": 776
+}

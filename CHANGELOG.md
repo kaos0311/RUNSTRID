@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1 — Milestone 1A: verification & stabilization (2026-12-11)
+Baseline preserved: git tag `milestone-1-baseline`, `baselines/milestone-1-baseline.tar.gz`.
+- Fixed D1: per-browser profile keys — public preview visitors no longer share one profile.
+- Fixed D2: conceded battles award no XP, records or accomplishments.
+- Fixed D3: insert-only oath ledger enforces GUÐBAND/specialization permanence on import, restore and after reset.
+- Fixed D4: server plausibility validation of progression (+ `backend/lib/game_constants.py` with drift test).
+- Fixed D5: rarity panel shows matching / same-card / local population counts.
+- Added HUGINN headless harness and 100,000-battle suite with reports in `reports/huginn/`.
+- Engine: harness/test-only per-side formation toggle; `concededBy` in battle state. No card values changed.
+- Tests: +14 integrity, +2 harness (Vitest 60), +3 pytest (8). Docs corrected; MILESTONE_1A_AAR.md added.
+
 ## 0.1.0 — Milestone 1 (2026-12-11)
 - Pure TypeScript combat engine (seeded, immutable actions, rule validation).
 - 16 base cards, 40-copy starter collection with persistent UUID identities and serials.

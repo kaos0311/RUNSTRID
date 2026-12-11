@@ -11,7 +11,9 @@ frontend/src/
     rng.ts                  seeded mulberry32 PRNG (state lives in battle state)
     combat.ts               battle state machine: createBattle / applyAction (immutable)
     mimir.ts                MÍMIR AI — consumes observe() view only
-    huginn.ts               HUGINN AI-vs-AI simulator
+    huginn.ts               HUGINN quick AI-vs-AI simulator (Codex button)
+    harness.ts              HUGINN headless batch harness: invariants, chaos agent, metrics
+  scripts/huginn-suite.ts   100k-battle suite → reports/huginn/*.json; huginn-report.ts → SUMMARY.md
     aett.ts                 ÆTT eligibility + formation resolution + deck report
     arfr.ts                 ARFR development, GUÐBAND oath, cosmetics, battle outcome → save
     saga.ts                 SAGA configuration signatures + LOCAL rarity
@@ -38,10 +40,17 @@ backend/
   about the opponent (board, Hearth, hand **count**, deck **count**).
 
 ## Persistence
-- Single local profile (no login), stored server-side in MongoDB as one versioned document
-  (`saves`, keyed by `slot`, default `"local"`). Every write increments `revision`
+- One profile per browser (no login): the frontend generates a random profile key in localStorage
+  (`runstrid.profileKey`) and sends it as `?slot=` on every save call, so public-preview visitors never
+  share progress. Stored server-side in MongoDB as one versioned document (`saves`, keyed by `slot`). Every write increments `revision`
   (optimistic concurrency → 409 on stale writes) and snapshots the previous save into `save_backups`
   (latest 10 kept). Import/restore/reset also back up first.
+- `oath_ledger` (insert-only, never cleared — not even by reset) records each copy's sworn affiliation and
+  specialization; PUT, import and restore are all rejected if they would change them.
+- `plausibility_errors()` rejects impossible progression (level ≠ XP, oath < L3, unearned accomplishments,
+  wins > battles, unknown ids). Constants live in `backend/lib/game_constants.py`, drift-checked by Vitest.
+- **Security limit:** this is tamper-resistance for honest local play, not anti-cheat. Combat is
+  client-reported; plausible fabricated saves are accepted; the profile key is a bearer identifier.
 - The server refuses saves that delete a copy, change a copy's identity, change a sworn affiliation or
   specialization, remove a title/accomplishment, truncate history, or decrease XP/records.
 

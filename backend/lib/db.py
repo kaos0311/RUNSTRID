@@ -20,6 +20,7 @@ logger = logging.getLogger(__name__)
 INDEXES: dict[str, list[IndexModel]] = {
     "status_checks": [IndexModel([("timestamp", DESCENDING)], name="timestamp_desc")],
     "saves": [IndexModel([("slot", ASCENDING)], name="slot", unique=True)],
+    "oath_ledger": [IndexModel([("slot", ASCENDING), ("copy_id", ASCENDING)], name="slot_copy", unique=True)],
     "save_backups": [
         IndexModel([("id", ASCENDING)], name="id", unique=True),
         IndexModel([("slot", ASCENDING), ("created_at", DESCENDING)], name="slot_created"),

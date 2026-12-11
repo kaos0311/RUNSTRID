@@ -1,6 +1,8 @@
 # Roadmap (proposed; each step requires authorization)
 
-## M2 — Depth of play
+## M1A — Verification & stabilization (done, see MILESTONE_1A_AAR.md)
+
+## M2 — Depth of play (gated: founder decisions on BF1 first-player compensation and BF2 sidegrade re-pricing, then HUGINN re-run)
 - Bespoke Trinity/Duality abilities (replacing, never stacking) with cooldowns.
 - Interactive MUNINN tutorial battle; on-board hints for beginners (toggleable).
 - MÍMIR: richer adaptation (deployment patterns), developed AI warbands for advanced difficulty.

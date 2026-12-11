@@ -72,7 +72,8 @@ function Detail({ copy, save }: { copy: CardCopy; save: GameSave }) {
           </div>
           <div className="carved p-2 text-xs" data-testid="detail-local-rarity">
             <div className="rune-label text-gold">Local rarity (this collection only)</div>
-            {rarity.unique ? "Unique: no other local copy shares this exact configuration." : `${rarity.matching} of your ${rarity.sameBase} local ${def.name} copies share this configuration.`}
+            <div data-testid="detail-rarity-counts">{rarity.matching} of {rarity.sameBase} local {def.name} copies share this configuration{rarity.unique ? " (unique locally)" : ""}.</div>
+            <div className="text-ash">Local population: {rarity.totalLocal} copies. Counts level, specialization, oath, saga title and accomplishments — not cosmetics, serials or raw counters.</div>
             <div className="text-ash mt-1">Not a global statistic.</div>
           </div>
         </div>

@@ -11,7 +11,7 @@ from typing import List
 from fastapi import APIRouter, HTTPException, Query, Response
 
 from lib.db import db
-from lib.save_rules import integrity_errors, transition_errors
+from lib.save_rules import integrity_errors, ledger_errors, transition_errors
 from models.save import BackupInfo, GameSave
 
 router = APIRouter()
@@ -41,6 +41,27 @@ async def _backup(slot: str, save: GameSave, reason: str) -> None:
         await db.save_backups.delete_many({"id": {"$in": [s["id"] for s in stale]}})
 
 
+async def _ledger(slot: str) -> dict[str, dict]:
+    docs = await db.oath_ledger.find({"slot": slot}, {"_id": 0}).to_list(5000)
+    return {d["copy_id"]: d for d in docs}
+
+
+async def _record_oaths(slot: str, save: GameSave, ledger: dict[str, dict]) -> None:
+    """Insert-only: fields are written once and never cleared (not even by reset)."""
+    for c in save.cards:
+        known = ledger.get(c.id, {})
+        upd = {f: getattr(c.development, f) for f in ("affiliation", "specialization") if getattr(c.development, f) and not known.get(f)}
+        if upd:
+            await db.oath_ledger.update_one({"slot": slot, "copy_id": c.id}, {"$set": upd}, upsert=True)
+
+
+async def _guarded_store(slot: str, save: GameSave) -> None:
+    ledger = await _ledger(slot)
+    _reject(ledger_errors(save, ledger))
+    await _store(slot, save)
+    await _record_oaths(slot, save, ledger)
+
+
 def _reject(errors: list[str]) -> None:
     if errors:
         raise HTTPException(status_code=422, detail=errors)
@@ -67,7 +88,7 @@ async def put_save(body: GameSave, slot: str = SLOT):
         _reject(transition_errors(current, body))
         await _backup(slot, current, "autosave")
     stored = body.model_copy(update={"revision": body.revision + 1, "updated_at": _now()})
-    await _store(slot, stored)
+    await _guarded_store(slot, stored)
     return stored
 
 
@@ -75,11 +96,12 @@ async def put_save(body: GameSave, slot: str = SLOT):
 async def import_save(body: GameSave, slot: str = SLOT):
     """Replace the profile with an exported save after validation. The current save is backed up first."""
     _reject(integrity_errors(body))
+    _reject(ledger_errors(body, await _ledger(slot)))
     current = await _load(slot)
     if current:
         await _backup(slot, current, "before import")
     stored = body.model_copy(update={"revision": (current.revision if current else 0) + 1, "updated_at": _now()})
-    await _store(slot, stored)
+    await _guarded_store(slot, stored)
     return stored
 
 
@@ -99,11 +121,12 @@ async def restore_backup(backup_id: str, slot: str = SLOT):
         raise HTTPException(status_code=404, detail="Backup not found.")
     restored = GameSave(**doc["save"])
     _reject(integrity_errors(restored))
+    _reject(ledger_errors(restored, await _ledger(slot)))
     current = await _load(slot)
     if current:
         await _backup(slot, current, "before restore")
     stored = restored.model_copy(update={"revision": (current.revision if current else 0) + 1, "updated_at": _now()})
-    await _store(slot, stored)
+    await _guarded_store(slot, stored)
     return stored
 
 

@@ -73,12 +73,12 @@ Ragnar + Ívarr + Sigurðr *The Raven's Gambit*; Björn + Ubba + Hvítserkr *Bro
 - **Guard**: enemies must attack Guard units first (units and Hearth). **Ranged**: no retaliation when
   attacking a unit. Combat damage is simultaneous.
 - Drawing into a full hand (8) loses the card. Empty deck → escalating fatigue damage to the Hearth.
-- Hearth at 0 loses; both at 0 draws; 60 total turns → draw. Conceding forfeits survival credit.
+- Hearth at 0 loses; both at 0 draws; 60 total turns → draw. Conceding is a loss and awards no development (1A).
 - Activated abilities: rune cost + cooldown (own turns), max once per turn per unit.
 - All automatic effect targeting is deterministic (weakest / strongest enemy etc.); the RNG is seeded.
 
 ## 7. Development (ARFR / GUÐBAND / HEIÐR / SAGA)
-- XP per battle for copies that took the field: 10 + 5/kill + 5 if standing at the end + 10 on victory.
+- XP per non-conceded battle for copies that were deployed: 10 + 5/kill + 5 if standing at the end + 10 on victory.
 - Levels at 0/25/60/110/180 XP (L1–L5). L2: choose one of two specializations (permanent sidegrade).
   L3: swear one permanent divine oath. L4: earn the copy's saga name.
 - Accomplishments are lifetime thresholds per copy (First Blood, Giant-Slayer, Hearth-Breaker, Survivor,
@@ -90,7 +90,8 @@ Ragnar + Ívarr + Sigurðr *The Raven's Gambit*; Björn + Ubba + Hvítserkr *Bro
 - Duality: both member copies level ≥ 2. Trinity: each member level ≥ 3, specialization chosen,
   divine affiliation sworn, and all affiliations from one pantheon (Æsir or Vanir).
 - On the battlefield, Trinities resolve first; each unit belongs to at most one formation; a formed
-  Trinity therefore replaces its constituent Duality. Bonuses are derived values, recomputed on every
+  Trinity therefore replaces its constituent Duality. Each formation is active at most once per side;
+  surplus duplicate copies fight as Individuals (1A, pending founder confirmation). Bonuses are derived values, recomputed on every
   change, so they never stack or chain.
 
 ## 9. Design assumptions & unresolved decisions

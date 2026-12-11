@@ -89,6 +89,7 @@ function BattleRoot({ save }: { save: GameSave }) {
       copyStats: battle.copyStats,
       now: nowIso(),
       opponentLabel: `MÍMIR (${DIFFICULTIES.find((d) => d.id === difficulty)!.name})`,
+      conceded: battle.concededBy === "player",
     });
     commit.mutate({ ...next, mimir: updateMemory(next.mimir, battle) });
     setResult({ outcome, reports });
@@ -254,7 +255,7 @@ function BattleRoot({ save }: { save: GameSave }) {
             <DialogTitle className="text-3xl font-heading" data-testid="battle-result-title">
               {result?.outcome === "win" ? "Victory" : result?.outcome === "loss" ? "Defeat" : "Draw"}
             </DialogTitle>
-            <DialogDescription>{commit.isPending ? "Recording the saga…" : commit.isError ? "Progress could not be saved." : "Development recorded for every copy that took the field."}</DialogDescription>
+            <DialogDescription>{commit.isPending ? "Recording the saga…" : commit.isError ? "Progress could not be saved." : battle.concededBy === "player" ? "You conceded — no development is awarded for conceded battles." : "Development recorded for every copy that took the field."}</DialogDescription>
           </DialogHeader>
           <ul className="space-y-2 max-h-[50vh] overflow-y-auto text-sm" data-testid="battle-result-reports">
             {result?.reports.map((r) => (
@@ -266,7 +267,7 @@ function BattleRoot({ save }: { save: GameSave }) {
                 {r.titleEarned && <span className="text-gold">Saga name: {r.titleEarned}</span>}
               </li>
             ))}
-            {result && !result.reports.length && <li className="text-ash">No copies took the field.</li>}
+            {result && !result.reports.length && <li className="text-ash">{battle.concededBy === "player" ? "Conceded battles count as a loss and award no XP or accomplishments." : "No copies took the field."}</li>}
           </ul>
           <DialogFooter>
             <Link to="/collection" className={buttonVariants({ variant: "ghost" })} data-testid="battle-result-collection-link">View collection</Link>

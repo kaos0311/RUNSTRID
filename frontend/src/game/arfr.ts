@@ -134,6 +134,8 @@ export interface BattleOutcomeInput {
   copyStats: Record<string, CopyBattleStats>;
   now: string;
   opponentLabel: string;
+  /** True when the player conceded. Conceded battles grant no XP, records or accomplishments. */
+  conceded?: boolean;
 }
 
 /** Apply a finished PvE battle to the save: XP, records, accomplishments, titles, history. */
@@ -142,7 +144,8 @@ export function applyBattleOutcome(save: GameSave, input: BattleOutcomeInput): {
   const reports: CopyReport[] = [];
   const cards = save.cards.map((copy) => {
     const st = input.copyStats[copy.id];
-    if (!st || st.played === 0) return copy;
+    // Meaningful participation: the copy must have been deployed, and the battle not conceded.
+    if (!st || st.played === 0 || input.conceded) return copy;
     const won = input.outcome === "win";
     const xpGained = X.played + st.kills * X.perKill + (st.survived ? X.survived : 0) + (won ? X.win : 0);
     const record: CardRecord = {

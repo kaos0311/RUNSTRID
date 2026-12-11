@@ -1,0 +1,140 @@
+{
+  "scale": 1,
+  "id": "F3",
+  "group": "formations",
+  "label": "Trinity-ready warband, formations ON vs base deck",
+  "seed": 303,
+  "games": 5000,
+  "completed": 5000,
+  "winsA": 480,
+  "winsB": 4520,
+  "draws": 0,
+  "firstWins": 2902,
+  "secondWins": 2098,
+  "turns": {
+    "avg": 23.6738,
+    "median": 23,
+    "max": 58
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.6068619062452815,
+  "netHearthDamage": {
+    "toA": 23.6618,
+    "toB": 5.2688
+  },
+  "cards": {
+    "young_sigurdr": {
+      "deployedGames": 6834,
+      "deployments": 10781,
+      "winsWhenDeployed": 2470
+    },
+    "young_ivarr": {
+      "deployedGames": 8036,
+      "deployments": 12668,
+      "winsWhenDeployed": 3614
+    },
+    "young_bjorn": {
+      "deployedGames": 8488,
+      "deployments": 13561,
+      "winsWhenDeployed": 4082
+    },
+    "young_hvitserkr": {
+      "deployedGames": 8082,
+      "deployments": 12637,
+      "winsWhenDeployed": 3662
+    },
+    "norse_shieldmaiden": {
+      "deployedGames": 6759,
+      "deployments": 10796,
+      "winsWhenDeployed": 2380
+    },
+    "young_lagertha": {
+      "deployedGames": 7949,
+      "deployments": 12637,
+      "winsWhenDeployed": 3571
+    },
+    "young_ubba": {
+      "deployedGames": 8132,
+      "deployments": 12804,
+      "winsWhenDeployed": 3664
+    },
+    "norse_spearman": {
+      "deployedGames": 6380,
+      "deployments": 8466,
+      "winsWhenDeployed": 2590
+    },
+    "norse_berserker": {
+      "deployedGames": 6222,
+      "deployments": 8218,
+      "winsWhenDeployed": 2328
+    },
+    "young_ragnar": {
+      "deployedGames": 8452,
+      "deployments": 13292,
+      "winsWhenDeployed": 4074
+    },
+    "jotunn_warrior": {
+      "deployedGames": 2871,
+      "deployments": 2871,
+      "winsWhenDeployed": 2580
+    },
+    "norse_hearthguard": {
+      "deployedGames": 3459,
+      "deployments": 4608,
+      "winsWhenDeployed": 3104
+    },
+    "draugr": {
+      "deployedGames": 2377,
+      "deployments": 2377,
+      "winsWhenDeployed": 2101
+    },
+    "norse_archer": {
+      "deployedGames": 6325,
+      "deployments": 8333,
+      "winsWhenDeployed": 2447
+    },
+    "norse_seer": {
+      "deployedGames": 2471,
+      "deployments": 3135,
+      "winsWhenDeployed": 2108
+    },
+    "norse_runecaster": {
+      "deployedGames": 3512,
+      "deployments": 4682,
+      "winsWhenDeployed": 3102
+    }
+  },
+  "formations": {
+    "strength_and_cunning": {
+      "activeGames": 1705,
+      "winsWhenActive": 297
+    },
+    "brotherhood_of_steel": {
+      "activeGames": 356,
+      "winsWhenActive": 124
+    },
+    "brothers_in_arms": {
+      "activeGames": 1097,
+      "winsWhenActive": 109
+    },
+    "united_by_oath": {
+      "activeGames": 1505,
+      "winsWhenActive": 248
+    },
+    "iron_bloodline": {
+      "activeGames": 563,
+      "winsWhenActive": 199
+    },
+    "ravens_gambit": {
+      "activeGames": 186,
+      "winsWhenActive": 77
+    }
+  },
+  "ms": 366903
+}

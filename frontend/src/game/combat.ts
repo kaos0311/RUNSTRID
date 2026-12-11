@@ -68,6 +68,10 @@ export interface BattleState {
   uidSeq: number;
   copyStats: Record<string, CopyBattleStats>;
   attackStats: Record<Side, { hearth: number; unit: number }>;
+  /** Side that conceded, if any. Conceded battles award no development (see ARFR). */
+  concededBy: Side | null;
+  /** Simulation/test-only control: sides whose formations never resolve (controlled HUGINN comparisons). */
+  formationsDisabled: Side[];
 }
 
 export type AttackTarget = { kind: "hearth" } | { kind: "unit"; uid: string };
@@ -131,6 +135,8 @@ export interface CreateBattleOptions {
   allowAnyDeckSize?: boolean;
   /** Tests only: force who goes first. */
   first?: Side;
+  /** HUGINN only: disable ÆTT formations for these sides (controlled comparisons). */
+  disableFormationsFor?: Side[];
 }
 
 export function createBattle(o: CreateBattleOptions): BattleState {
@@ -151,6 +157,8 @@ export function createBattle(o: CreateBattleOptions): BattleState {
     uidSeq: 0,
     copyStats: {},
     attackStats: { player: { hearth: 0, unit: 0 }, ai: { hearth: 0, unit: 0 } },
+    concededBy: null,
+    formationsDisabled: [...(o.disableFormationsFor ?? [])],
   };
   for (const side of ["player", "ai"] as Side[]) {
     const src = side === "player" ? o.playerDeck : o.aiDeck;
@@ -208,7 +216,7 @@ function makeUnit(card: BattleCard, owner: Side): Unit {
 function refreshFormations(s: BattleState) {
   for (const side of ["player", "ai"] as Side[]) {
     const board = s.players[side].board;
-    const active = resolveFormations(board.map((u) => ({ uid: u.uid, baseId: u.baseId, level: u.level, specialization: u.specialization, affiliation: u.affiliation })));
+    const active = s.formationsDisabled.includes(side) ? [] : resolveFormations(board.map((u) => ({ uid: u.uid, baseId: u.baseId, level: u.level, specialization: u.specialization, affiliation: u.affiliation })));
     const map = new Map<string, string>();
     for (const f of active) for (const uid of f.memberUids) map.set(uid, f.formationId);
     for (const u of board) {
@@ -449,6 +457,7 @@ export function applyAction(state: BattleState, action: Action): BattleState {
     case "concede": {
       log(s, side, "Concedes the battle.");
       s.winner = otherSide(side);
+      s.concededBy = side;
       finalize(s, true);
       break;
     }

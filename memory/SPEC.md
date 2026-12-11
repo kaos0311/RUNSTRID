@@ -4,7 +4,8 @@ Norse strategic card game prototype (Milestone 1). Full docs at repo root: GAME_
 ARCHITECTURE.md, IMPLEMENTATION_STATUS.md, CARD_CATALOGUE.md, TEST_RESULTS.md.
 
 ## Auth
-None. Single local profile stored server-side (`/api/save`, slot "local"). No credentials.
+None. One profile per browser: random key in localStorage `runstrid.profileKey`, sent as `?slot=` on all
+/api/save calls (Chronicle shows/switches it). Fresh browser context = fresh saga. No credentials.
 
 ## Data model
 `GameSave` (backend/models/save.py ↔ frontend/src/game/types.ts): save_version=1, revision, profile,
@@ -27,5 +28,11 @@ GET/PUT/DELETE /api/save · POST /api/save/import · GET /api/save/backups ·
 POST /api/save/backups/{id}/restore. All accept `?slot=` (default local). PUT: 409 stale revision,
 422 permanence/integrity violations.
 
+## Integrity rules (1A)
+Conceded battles award no development. `oath_ledger` makes oaths/specializations permanent across PUT,
+import, restore and reset. Server plausibility checks reject impossible progression (422).
+Fixtures: tests/fixtures/m1a-developed-save.json (serials 1,4,7 at L3 Vanguard; 1 & 4 sworn Týr),
+m1a-impossible-save.json (rejected), m1a-not-json.json.
+
 ## Tests
-`cd frontend && yarn test` (Vitest, engine) · `cd backend && pytest` (isolated slots).
+`cd frontend && yarn test` (Vitest, 60) · `cd backend && pytest` (8, isolated slots) · HUGINN: `npx vite-node scripts/huginn-suite.ts -- 1`.
