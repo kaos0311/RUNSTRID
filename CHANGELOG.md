@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — FUND design recorded (docs only)
+- Approved FUND requirements recorded in GAME_DESIGN.md, FOUNDING_CHARTER.md and ROADMAP.md; proposals in FUND_DESIGN.md.
+- HOF recorded as a proposal. No code, combat or monetization changes.
+
 ## 0.1.1 — Milestone 1A: verification & stabilization (2026-12-11)
 Baseline preserved: git tag `milestone-1-baseline`, `baselines/milestone-1-baseline.tar.gz`.
 - Fixed D1: per-browser profile keys — public preview visitors no longer share one profile.

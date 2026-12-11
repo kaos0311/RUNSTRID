@@ -16,6 +16,16 @@ priority over monetization.
 9. The AI never cheats, manipulates draws or reads hidden information.
 10. Clan leadership advantages apply exclusively to clan PvE.
 
+## FUND protections (approved)
+11. Every functional reward (cards, Rune Magic, resources, blessings, relics and any other gameplay
+    discovery) can be earned through gameplay.
+12. No paid randomized loot boxes. Paid collections may contain only explicitly disclosed cosmetic items.
+13. No purchased gameplay resources and no paid progression advantages.
+14. Pack reveals never use predetermined rarity; their effects reflect discovery type, personal
+    accomplishments and development opportunities.
+15. Opening animations never influence what a pack contains. Rewards are claimed exactly once.
+16. Every discovered item keeps its own identity, development record and acquisition history.
+
 ## Development standards
 KISS; modular and maintainable; minimal dependencies; functional systems before elaborate animation;
 combat logic, interface, persistent data and cosmetic rendering kept separate; card data, abilities,

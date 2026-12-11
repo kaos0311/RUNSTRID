@@ -29,5 +29,6 @@ one adaptive statistic, undeveloped opponent deck · mobile nav lacks scroll aff
 bundle > 500 kB · balance skews BF1/BF2 unresolved (founder decision).
 
 ## Pending (not started, intentionally)
+FUND (approved design requirement, see FUND_DESIGN.md; implementation awaits review of quantities and milestone) · HOF (proposal only) ·
 Milestone 2 features, TÝR, ÞING, multiplayer, global rarity, server-authoritative replay, accounts,
 catalogue expansion, any monetization.

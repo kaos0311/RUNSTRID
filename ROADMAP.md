@@ -8,6 +8,16 @@
 - MÍMIR: richer adaptation (deployment patterns), developed AI warbands for advanced difficulty.
 - HUGINN: batch reports per card, saved balance snapshots in BALANCE_REGISTER.
 
+## FUND — Discovery & rewards (approved requirement; slice and milestone need approval)
+Design: `FUND_DESIGN.md`. Proposed order after review:
+1. Founder review of reward pools, frequencies, Rune Magic costs and the first slice.
+2. Server grant/generation/claim pipeline plus claim ledger (with idempotency and restoration tests).
+3. Pack inventory and opening experience (seals, reveals, skip, quick, bulk, Norns' Choice, MUNINN hints).
+4. New content classes (creatures, blessings, sacrifices, relics, structures), each after its own rules
+   approval and HUGINN balance runs.
+
+## HOF — Persistent homestead (proposed; record only, no scope approved)
+
 ## M3 — Ownership & recognition
 - HEIÐR profile titles and achievement showcase.
 - More Infinite Forge parts (identifiers, card-back, effects), still earned/free.

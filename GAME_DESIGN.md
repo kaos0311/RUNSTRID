@@ -45,6 +45,8 @@ first milestone; everything else is a binding design requirement for later miles
 | SAGA | Card history & quantitative rarity | Per-copy history, local rarity |
 | ÆTT | Development-based relationships | Duality/Trinity eligibility + resolution |
 | Infinite Forge | Modular cosmetics | Earned frames × backdrops (no store) |
+| FUND | Card discovery, pack opening, reward acquisition (approved) | Not implemented, design only |
+| HOF | Persistent homestead (proposed) | Record only, scope not approved |
 
 ## 3. First milestone (M1)
 1. Main menu with original Nordic styling. 2. Modular turn-based combat engine. 3. Player vs computer.
@@ -94,7 +96,30 @@ Ragnar + Ívarr + Sigurðr *The Raven's Gambit*; Björn + Ubba + Hvítserkr *Bro
   surplus duplicate copies fight as Individuals (1A, pending founder confirmation). Bonuses are derived values, recomputed on every
   change, so they never stack or chain.
 
-## 9. Design assumptions & unresolved decisions
+## 9. FUND — discovery & reward acquisition (approved requirement, not implemented)
+Full specification and proposals: `FUND_DESIGN.md`.
+- Permanent system for card discovery, pack opening and reward acquisition.
+- Earned packs may contain: named heroes; standard warriors and hero-support units; mythological
+  creatures; Rune Magic (required for development and upgrade initiation); blessings; sacrifices;
+  resources; structures; historical and mythological homesteads; relics and equipment; saga fragments
+  and exploration rewards; entry-level free customization items; other approved discoveries.
+- Every acquired item has its own identity, development record and acquisition history.
+- Opening: distinct containers and environments, interactive rune seals, individual reveals, themed
+  audio and visual effects, new-character introductions, Duality/Trinity discovery notifications, MUNINN
+  recommendations, Norns' Choice targeted acquisition, quick reveal, skip, bulk opening, persistent
+  unopened inventory, reliable claiming with no duplication.
+- No rarity tiers: reveal effects reflect discovery type, personal accomplishments and development opportunities.
+- Generation, claiming, inventory, history and presentation stay separate. Animations never affect
+  outcomes. Duplication via refresh, repeat claims, interrupted openings or save restoration is prevented
+  within prototype limits.
+- Commercial: all functional rewards are earnable through play. Paid collections may contain only
+  disclosed cosmetics. No paid randomized loot boxes, purchased gameplay resources or paid progression.
+- Quantities, probabilities, resource costs and milestones still need review. Mythological creatures,
+  blessings, sacrifices, structures and relics need their own rules design before implementation; no
+  combat mechanics change now.
+- HOF (persistent homestead) is recorded for future planning only.
+
+## 10. Design assumptions & unresolved decisions
 - Formation bonuses are passive (attack / keyword) in M1; unique Trinity *abilities* are a later step.
 - The MÍMIR opponent uses undeveloped base cards (no formations) — fairness first; scaling TBD.
 - First player is chosen by the seeded RNG; second player receives +1 opening card.
