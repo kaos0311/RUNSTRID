@@ -1,6 +1,16 @@
 # Test Results — actual runs
 
-Latest run: Milestone 1A, 2026-12-11 (UTC). Previous Milestone 1 results are preserved in git tag
+## Milestone 1B (2026-12-11 UTC): latest
+- Vitest **64/64**: the 60 below plus `levers.test.ts` (4: experiment levers off by default; skip-draw,
+  second-player rune and Fimbulwinter behave as specified).
+- Backend pytest 8/8 · typecheck clean · build success · lint 0 errors / 4 warnings.
+- Baseline preservation: the 15 Milestone 1A verification batches re-run after the lever code was added
+  are bit-identical to the stored 1A results.
+- HUGINN 1B: 363,000/363,000 battles, 0 invalid states, 0 exceptions, 0 loop hits, 493 turn-limit
+  draws, 25,332 CPU-s (see MILESTONE_1B_AAR.md).
+- Browser (public URL): new saga → battle → 6 turns, no errors besides the designed 404 "no saga yet".
+
+Previous run: Milestone 1A, 2026-12-11 (UTC). Previous Milestone 1 results are preserved in git tag
 `milestone-1-baseline`.
 
 ## Frontend engine — Vitest (`cd frontend && yarn test`)

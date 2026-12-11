@@ -353,14 +353,19 @@ function startTurn(s: BattleState, side: Side) {
   s.active = side;
   const p = s.players[side];
   p.runeMax = Math.min(RULES.runeCap, p.runeMax + 1);
-  p.rune = p.runeMax;
+  p.rune = p.runeMax + (side !== s.first && s.turn === 2 ? RULES.secondPlayerFirstTurnRune : 0);
   for (const u of p.board) {
     u.exhausted = false;
     u.attacksLeft = 1;
     u.abilityUsed = false;
     u.cooldown = Math.max(0, u.cooldown - 1);
   }
-  drawCard(s, side);
+  if (!(RULES.firstPlayerSkipsFirstDraw && s.turn === 1)) drawCard(s, side);
+  if (RULES.suddenDeathFromTurn > 0 && s.turn >= RULES.suddenDeathFromTurn) {
+    const dmg = Math.floor((s.turn - RULES.suddenDeathFromTurn) / 2) + 1;
+    damageHearth(s, null, side, dmg);
+    log(s, side, `Fimbulwinter — the Hearth suffers ${dmg} damage.`);
+  }
   for (const u of [...p.board]) runEffects(s, u, CARD_DEFS[u.baseId].turnStart);
   resolveDeaths(s);
   checkWinner(s);

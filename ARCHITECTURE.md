@@ -30,6 +30,10 @@ backend/
   tests/test_save.py        pytest persistence tests (isolated slots)
 ```
 
+**HUGINN experiments (M1B)**: `frontend/scripts/huginn-1b.ts` patches data and `RULES` in-process,
+one process per experiment variant and batch, so source data stays untouched. The `RULES`
+experiment levers default to off.
+
 ## Separation of concerns
 - **Combat statistics** (per-copy `record`), **development** (`development`) and **cosmetics**
   (`cosmetic`) are separate sub-objects of each `CardCopy`. Combat stats derive from base data +

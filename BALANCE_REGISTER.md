@@ -21,7 +21,25 @@ card values. Recommendations below await founder approval.
 | BF6 | Difficulty separation modest | Warrior > Novice 62.6 %; Jarl > Warrior 54.5 %; Jarl > Novice 68.3 % | Improve Jarl tactics (look-ahead), not stats | M2 candidate |
 | BF7 | Rune utilization | 70–78 % normal games | none | info |
 
+## Milestone 1B experiments (363,000 battles; `MILESTONE_1B_AAR.md`, `reports/huginn-1b/SUMMARY.md`)
+No value changed. Recommendations awaiting founder approval (recommended candidate = package **K2**):
+| Rec | Change | Evidence |
+|---|---|---|
+| R1 | Second player +1 Rune Power on their first turn (keep +1 card) | first-player win 75.3 % → 52.4 % mean |
+| R2 | Vanguard and Freyja +3 HP / −1 Atk | 12.8 / 9.4 % → 51.8 / 46.0 % (package) |
+| R3 | Warden Guard / −1 HP | 39.4 % → 50.5 % |
+| R4 | Rules: block redundant keyword grants (D-1); attack ≥ 1 after development (D-2) | Týr 0.3 % (saturation and redundancy) |
+| R5 | Keep Raider, Thor, Marksman, Skirmisher; Odin, Njörðr, Týr need per-card study | 46.7–55.7 % in band; −1 HP / −1 Atk swaps over- or undershoot |
+| R6 | Replace the net-stat proxy test with the HUGINN 45–55 % band | proxy contradicted by data |
+| R7 | With R2: Raven/Brotherhood +1 Atk, Iron Bloodline Guard only | formation ON vs OFF 80.7 % → 70.8 % |
+| R8 | Seer 1/3, Runecaster 2/3 | warband vs base 67.0 % → 61.0 % |
+| R9 | Fimbulwinter anti-stall from turn 40 | 42–51 → 0 draws; win rates unchanged |
+Corrections to 1A: BF3 is driven mainly by Duality +1 Atk in attack-scarce decks, not by Trinity.
+BF4 stalls come from Týr Guard plus health stacking, not Iron Bloodline's Guard.
+
 ## How to reproduce
 `cd frontend && npx vite-node scripts/huginn-suite.ts -- <scale> [batchIds…]` then
 `npx vite-node scripts/huginn-report.ts`. Seeds are fixed per batch; results are deterministic.
 In-app: Codex → HUGINN runs 50 live battles.
+M1B: `npx vite-node scripts/huginn-1b.ts -- --list | xargs -P 15 -L 1 sh -c 'npx vite-node scripts/huginn-1b.ts -- $0 $1 $2 1'`
+then `npx vite-node scripts/huginn-1b-report.ts`.

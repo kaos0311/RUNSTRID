@@ -1,0 +1,163 @@
+{
+  "experiment": "package",
+  "variant": "K2",
+  "note": "K1 + T2 formations (Raven/Brotherhood +1 Atk; Iron Bloodline Guard only)",
+  "patch": {
+    "note": "K1 + T2 formations (Raven/Brotherhood +1 Atk; Iron Bloodline Guard only)",
+    "rules": {
+      "secondPlayerFirstTurnRune": 1,
+      "suddenDeathFromTurn": 40
+    },
+    "specs": {
+      "vanguard": {
+        "attack": -1,
+        "health": 3
+      }
+    },
+    "gods": {
+      "freyja": {
+        "attack": -1,
+        "health": 3
+      }
+    },
+    "cards": {
+      "norse_seer": {
+        "health": 3
+      },
+      "norse_runecaster": {
+        "attack": 2
+      }
+    },
+    "formations": {
+      "iron_bloodline": {
+        "attack": 0,
+        "keywords": [
+          "guard"
+        ]
+      },
+      "ravens_gambit": {
+        "attack": 1
+      },
+      "brotherhood_of_steel": {
+        "attack": 1
+      }
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "SG-random",
+      "group": "package",
+      "label": "Random legal development vs undeveloped base, Jarl, formations off",
+      "seed": 1250,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 1022,
+      "winsB": 978,
+      "draws": 0,
+      "firstWins": 1052,
+      "secondWins": 948,
+      "turns": {
+        "avg": 22.549,
+        "median": 22,
+        "max": 45
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.68996843454982,
+      "netHearthDamage": {
+        "toA": 16.223,
+        "toB": 16.0045
+      },
+      "cards": {
+        "norse_archer": {
+          "deployedGames": 2518,
+          "deployments": 3524,
+          "winsWhenDeployed": 1122
+        },
+        "draugr": {
+          "deployedGames": 2280,
+          "deployments": 2888,
+          "winsWhenDeployed": 1080
+        },
+        "young_ragnar": {
+          "deployedGames": 2993,
+          "deployments": 4303,
+          "winsWhenDeployed": 1584
+        },
+        "young_hvitserkr": {
+          "deployedGames": 2834,
+          "deployments": 3997,
+          "winsWhenDeployed": 1480
+        },
+        "norse_seer": {
+          "deployedGames": 2472,
+          "deployments": 3482,
+          "winsWhenDeployed": 1160
+        },
+        "young_ivarr": {
+          "deployedGames": 2832,
+          "deployments": 4050,
+          "winsWhenDeployed": 1362
+        },
+        "young_ubba": {
+          "deployedGames": 2820,
+          "deployments": 4011,
+          "winsWhenDeployed": 1387
+        },
+        "young_sigurdr": {
+          "deployedGames": 2515,
+          "deployments": 3528,
+          "winsWhenDeployed": 1178
+        },
+        "norse_berserker": {
+          "deployedGames": 2563,
+          "deployments": 3613,
+          "winsWhenDeployed": 1152
+        },
+        "norse_spearman": {
+          "deployedGames": 2549,
+          "deployments": 3609,
+          "winsWhenDeployed": 1226
+        },
+        "norse_shieldmaiden": {
+          "deployedGames": 2468,
+          "deployments": 3459,
+          "winsWhenDeployed": 1070
+        },
+        "young_lagertha": {
+          "deployedGames": 2688,
+          "deployments": 4003,
+          "winsWhenDeployed": 1341
+        },
+        "young_bjorn": {
+          "deployedGames": 2914,
+          "deployments": 4215,
+          "winsWhenDeployed": 1571
+        },
+        "jotunn_warrior": {
+          "deployedGames": 2468,
+          "deployments": 3079,
+          "winsWhenDeployed": 1322
+        },
+        "norse_runecaster": {
+          "deployedGames": 2787,
+          "deployments": 3934,
+          "winsWhenDeployed": 1328
+        },
+        "norse_hearthguard": {
+          "deployedGames": 2775,
+          "deployments": 3942,
+          "winsWhenDeployed": 1340
+        }
+      },
+      "formations": {},
+      "ms": 94009
+    }
+  ]
+}

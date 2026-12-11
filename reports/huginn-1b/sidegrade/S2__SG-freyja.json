@@ -1,0 +1,145 @@
+{
+  "experiment": "sidegrade",
+  "variant": "S2",
+  "note": "S1 + attack-for-health trades cost 2 HP (Raider, Thor: +1 Atk / −2 HP)",
+  "patch": {
+    "note": "S1 + attack-for-health trades cost 2 HP (Raider, Thor: +1 Atk / −2 HP)",
+    "specs": {
+      "vanguard": {
+        "attack": -1,
+        "health": 2
+      },
+      "raider": {
+        "attack": 1,
+        "health": -2
+      }
+    },
+    "gods": {
+      "freyja": {
+        "attack": -1,
+        "health": 2
+      },
+      "thor": {
+        "attack": 1,
+        "health": -2
+      }
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "SG-freyja",
+      "group": "sidegrade",
+      "label": "God freyja (all eligible cards, L3) vs undeveloped base, Jarl, formations off",
+      "seed": 1209,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 534,
+      "winsB": 1466,
+      "draws": 0,
+      "firstWins": 1264,
+      "secondWins": 736,
+      "turns": {
+        "avg": 22.392,
+        "median": 22,
+        "max": 47
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.6783018240160886,
+      "netHearthDamage": {
+        "toA": 21.573,
+        "toB": 11.927
+      },
+      "cards": {
+        "norse_archer": {
+          "deployedGames": 2414,
+          "deployments": 3178,
+          "winsWhenDeployed": 1089
+        },
+        "norse_hearthguard": {
+          "deployedGames": 2843,
+          "deployments": 3909,
+          "winsWhenDeployed": 1407
+        },
+        "draugr": {
+          "deployedGames": 2075,
+          "deployments": 2075,
+          "winsWhenDeployed": 1023
+        },
+        "young_ragnar": {
+          "deployedGames": 3170,
+          "deployments": 4399,
+          "winsWhenDeployed": 1706
+        },
+        "jotunn_warrior": {
+          "deployedGames": 2156,
+          "deployments": 2156,
+          "winsWhenDeployed": 1129
+        },
+        "norse_runecaster": {
+          "deployedGames": 2995,
+          "deployments": 4069,
+          "winsWhenDeployed": 1349
+        },
+        "norse_shieldmaiden": {
+          "deployedGames": 2245,
+          "deployments": 2980,
+          "winsWhenDeployed": 994
+        },
+        "norse_berserker": {
+          "deployedGames": 2317,
+          "deployments": 3062,
+          "winsWhenDeployed": 1085
+        },
+        "norse_spearman": {
+          "deployedGames": 2416,
+          "deployments": 3135,
+          "winsWhenDeployed": 1156
+        },
+        "young_ubba": {
+          "deployedGames": 3031,
+          "deployments": 4119,
+          "winsWhenDeployed": 1464
+        },
+        "norse_seer": {
+          "deployedGames": 2468,
+          "deployments": 3224,
+          "winsWhenDeployed": 1064
+        },
+        "young_bjorn": {
+          "deployedGames": 3034,
+          "deployments": 4231,
+          "winsWhenDeployed": 1593
+        },
+        "young_sigurdr": {
+          "deployedGames": 2319,
+          "deployments": 3062,
+          "winsWhenDeployed": 1100
+        },
+        "young_ivarr": {
+          "deployedGames": 2988,
+          "deployments": 4074,
+          "winsWhenDeployed": 1481
+        },
+        "young_lagertha": {
+          "deployedGames": 2813,
+          "deployments": 3905,
+          "winsWhenDeployed": 1443
+        },
+        "young_hvitserkr": {
+          "deployedGames": 2978,
+          "deployments": 4067,
+          "winsWhenDeployed": 1542
+        }
+      },
+      "formations": {},
+      "ms": 164800
+    }
+  ]
+}

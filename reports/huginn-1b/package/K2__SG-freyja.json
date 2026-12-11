@@ -1,0 +1,163 @@
+{
+  "experiment": "package",
+  "variant": "K2",
+  "note": "K1 + T2 formations (Raven/Brotherhood +1 Atk; Iron Bloodline Guard only)",
+  "patch": {
+    "note": "K1 + T2 formations (Raven/Brotherhood +1 Atk; Iron Bloodline Guard only)",
+    "rules": {
+      "secondPlayerFirstTurnRune": 1,
+      "suddenDeathFromTurn": 40
+    },
+    "specs": {
+      "vanguard": {
+        "attack": -1,
+        "health": 3
+      }
+    },
+    "gods": {
+      "freyja": {
+        "attack": -1,
+        "health": 3
+      }
+    },
+    "cards": {
+      "norse_seer": {
+        "health": 3
+      },
+      "norse_runecaster": {
+        "attack": 2
+      }
+    },
+    "formations": {
+      "iron_bloodline": {
+        "attack": 0,
+        "keywords": [
+          "guard"
+        ]
+      },
+      "ravens_gambit": {
+        "attack": 1
+      },
+      "brotherhood_of_steel": {
+        "attack": 1
+      }
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "SG-freyja",
+      "group": "package",
+      "label": "God freyja (all eligible cards, L3) vs undeveloped base, Jarl, formations off",
+      "seed": 1209,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 921,
+      "winsB": 1079,
+      "draws": 0,
+      "firstWins": 995,
+      "secondWins": 1005,
+      "turns": {
+        "avg": 22.2845,
+        "median": 22,
+        "max": 44
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.6712372448979592,
+      "netHearthDamage": {
+        "toA": 18.6045,
+        "toB": 16.9215
+      },
+      "cards": {
+        "norse_archer": {
+          "deployedGames": 2524,
+          "deployments": 3257,
+          "winsWhenDeployed": 1119
+        },
+        "norse_hearthguard": {
+          "deployedGames": 2831,
+          "deployments": 3840,
+          "winsWhenDeployed": 1392
+        },
+        "draugr": {
+          "deployedGames": 2042,
+          "deployments": 2042,
+          "winsWhenDeployed": 961
+        },
+        "young_ragnar": {
+          "deployedGames": 3181,
+          "deployments": 4418,
+          "winsWhenDeployed": 1756
+        },
+        "jotunn_warrior": {
+          "deployedGames": 2159,
+          "deployments": 2159,
+          "winsWhenDeployed": 1138
+        },
+        "norse_runecaster": {
+          "deployedGames": 3024,
+          "deployments": 4037,
+          "winsWhenDeployed": 1422
+        },
+        "norse_shieldmaiden": {
+          "deployedGames": 2281,
+          "deployments": 2994,
+          "winsWhenDeployed": 993
+        },
+        "norse_berserker": {
+          "deployedGames": 2415,
+          "deployments": 3102,
+          "winsWhenDeployed": 1145
+        },
+        "norse_spearman": {
+          "deployedGames": 2477,
+          "deployments": 3159,
+          "winsWhenDeployed": 1221
+        },
+        "young_ubba": {
+          "deployedGames": 3017,
+          "deployments": 4079,
+          "winsWhenDeployed": 1427
+        },
+        "young_bjorn": {
+          "deployedGames": 3014,
+          "deployments": 4193,
+          "winsWhenDeployed": 1583
+        },
+        "norse_seer": {
+          "deployedGames": 2518,
+          "deployments": 3238,
+          "winsWhenDeployed": 1091
+        },
+        "young_sigurdr": {
+          "deployedGames": 2388,
+          "deployments": 3124,
+          "winsWhenDeployed": 1122
+        },
+        "young_ivarr": {
+          "deployedGames": 2999,
+          "deployments": 4038,
+          "winsWhenDeployed": 1445
+        },
+        "young_lagertha": {
+          "deployedGames": 2767,
+          "deployments": 3806,
+          "winsWhenDeployed": 1412
+        },
+        "young_hvitserkr": {
+          "deployedGames": 2988,
+          "deployments": 4082,
+          "winsWhenDeployed": 1564
+        }
+      },
+      "formations": {},
+      "ms": 100216
+    }
+  ]
+}

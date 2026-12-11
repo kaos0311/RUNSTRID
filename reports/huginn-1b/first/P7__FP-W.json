@@ -1,0 +1,129 @@
+{
+  "experiment": "first",
+  "variant": "P7",
+  "note": "Second player +1 Rune Power on their first turn, NO bonus card",
+  "patch": {
+    "note": "Second player +1 Rune Power on their first turn, NO bonus card",
+    "rules": {
+      "secondPlayerFirstTurnRune": 1,
+      "secondPlayerBonusCards": 0
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "FP-W",
+      "group": "first",
+      "label": "Base mirror, Warrior vs Warrior",
+      "seed": 1102,
+      "games": 4000,
+      "completed": 4000,
+      "winsA": 2015,
+      "winsB": 1985,
+      "draws": 0,
+      "firstWins": 2383,
+      "secondWins": 1617,
+      "turns": {
+        "avg": 18.00325,
+        "median": 18,
+        "max": 39
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.7706085088050548,
+      "netHearthDamage": {
+        "toA": 17.03275,
+        "toB": 17.11775
+      },
+      "cards": {
+        "norse_seer": {
+          "deployedGames": 4433,
+          "deployments": 5594,
+          "winsWhenDeployed": 1952
+        },
+        "draugr": {
+          "deployedGames": 3421,
+          "deployments": 3421,
+          "winsWhenDeployed": 1637
+        },
+        "norse_runecaster": {
+          "deployedGames": 5085,
+          "deployments": 6487,
+          "winsWhenDeployed": 2288
+        },
+        "young_ubba": {
+          "deployedGames": 5129,
+          "deployments": 6533,
+          "winsWhenDeployed": 2508
+        },
+        "norse_berserker": {
+          "deployedGames": 4639,
+          "deployments": 5709,
+          "winsWhenDeployed": 2198
+        },
+        "young_bjorn": {
+          "deployedGames": 5429,
+          "deployments": 7051,
+          "winsWhenDeployed": 2875
+        },
+        "norse_shieldmaiden": {
+          "deployedGames": 4306,
+          "deployments": 5483,
+          "winsWhenDeployed": 1985
+        },
+        "young_hvitserkr": {
+          "deployedGames": 5436,
+          "deployments": 6872,
+          "winsWhenDeployed": 2890
+        },
+        "young_lagertha": {
+          "deployedGames": 4966,
+          "deployments": 6438,
+          "winsWhenDeployed": 2675
+        },
+        "young_ivarr": {
+          "deployedGames": 5187,
+          "deployments": 6548,
+          "winsWhenDeployed": 2491
+        },
+        "norse_archer": {
+          "deployedGames": 4572,
+          "deployments": 5731,
+          "winsWhenDeployed": 2247
+        },
+        "jotunn_warrior": {
+          "deployedGames": 3527,
+          "deployments": 3527,
+          "winsWhenDeployed": 1824
+        },
+        "norse_spearman": {
+          "deployedGames": 4528,
+          "deployments": 5662,
+          "winsWhenDeployed": 2316
+        },
+        "norse_hearthguard": {
+          "deployedGames": 4948,
+          "deployments": 6376,
+          "winsWhenDeployed": 2489
+        },
+        "young_ragnar": {
+          "deployedGames": 5759,
+          "deployments": 7315,
+          "winsWhenDeployed": 3042
+        },
+        "young_sigurdr": {
+          "deployedGames": 4508,
+          "deployments": 5593,
+          "winsWhenDeployed": 2201
+        }
+      },
+      "formations": {},
+      "ms": 240889
+    }
+  ]
+}

@@ -119,6 +119,33 @@ Full specification and proposals: `FUND_DESIGN.md`.
   combat mechanics change now.
 - HOF (persistent homestead) is recorded for future planning only.
 
+**Founder review 1 decisions** (details in `FUND_DESIGN.md` §0)
+- The approved architecture covers:
+  - contents fixed and recorded when the pack is earned;
+  - transactional claiming with permanent claim records;
+  - no duplication through refresh, interruption, repeated claims, import or restore;
+  - persistent unopened inventory and fixed, non-rerollable Norns' Choice;
+  - MUNINN guidance;
+  - per-item acquisition histories.
+- First slice, after Milestone 1B is accepted: the existing 16 identities, earned packs, free cosmetics,
+  a generic Rune Magic inventory, opening ceremonies, Norns' Choice and reliable claiming. No new
+  functional card types.
+- Provisional triggers: tutorial → Starter Discovery Pack; 3 meaningful battles (defeats count) →
+  Warrior's Chest; 5 tactical accomplishments → Runecaster's Satchel; campaign chapter → Saga Chronicle;
+  exploration → Wanderer's Satchel; divine trials → Divine Offering; exceptional accomplishments →
+  Norns' Choice. Concessions, farming and invalid battles earn nothing.
+- **RÚN (proposed)** keeps three resources apart:
+  - Rune Power: combat resource.
+  - Rune Magic: persistent development resource.
+  - Materials: crafting and construction.
+- Rune Magic initiates development and never replaces XP or accomplishments. It is not added to
+  current development until its economy is approved. Future categories: Awakening, Mastery, Kinship,
+  Unity, Wisdom, Valor, Renewal, Devotion, Destiny, Preservation.
+- **Norns' Choice**: Urðr offers the familiar and legacy; Verðandi offers what supports current
+  decks and plans; Skuld offers the new and unexplored. Each has a meaningful fallback when exhausted.
+- Divine affiliation stays permanent. Specialization data must stay compatible with a future *earned*
+  retraining option (not designed yet).
+
 ## 10. Design assumptions & unresolved decisions
 - Formation bonuses are passive (attack / keyword) in M1; unique Trinity *abilities* are a later step.
 - The MÍMIR opponent uses undeveloped base cards (no formations) — fairness first; scaling TBD.

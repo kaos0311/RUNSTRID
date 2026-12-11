@@ -11,6 +11,14 @@ export const RULES = {
   /** Total turns (both sides) before the battle is declared a draw. */
   maxTurns: 60,
   maxCopiesPerBaseInDeck: 3,
+  // ---- M1B EXPERIMENTAL levers. Defaults are OFF and reproduce the Milestone 1A baseline exactly.
+  // HUGINN experiments switch them on in-process; none is adopted without founder approval.
+  /** First player does not draw on the opening turn. */
+  firstPlayerSkipsFirstDraw: false as boolean,
+  /** One-time extra Rune Power on the second player's first turn (0 = off). */
+  secondPlayerFirstTurnRune: 0 as number,
+  /** Anti-stall: from this total turn, the active side's Hearth takes escalating damage at turn start (0 = off). */
+  suddenDeathFromTurn: 0 as number,
 } as const;
 
 export const SAVE_VERSION = 1;

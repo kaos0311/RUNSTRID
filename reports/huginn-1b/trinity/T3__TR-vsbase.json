@@ -1,0 +1,176 @@
+{
+  "experiment": "trinity",
+  "variant": "T3",
+  "note": "CONTROL: every formation bonus set to zero (ON vs OFF should then be ~50 %)",
+  "patch": {
+    "note": "CONTROL: every formation bonus set to zero (ON vs OFF should then be ~50 %)",
+    "formations": {
+      "iron_bloodline": {
+        "attack": 0,
+        "keywords": []
+      },
+      "ravens_gambit": {
+        "attack": 0,
+        "keywords": []
+      },
+      "brotherhood_of_steel": {
+        "attack": 0,
+        "keywords": []
+      },
+      "united_by_oath": {
+        "attack": 0,
+        "keywords": []
+      },
+      "strength_and_cunning": {
+        "attack": 0,
+        "keywords": []
+      },
+      "brothers_in_arms": {
+        "attack": 0,
+        "keywords": []
+      }
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "TR-vsbase",
+      "group": "trinity",
+      "label": "Trinity warband (Raider/Thor) ON vs undeveloped base deck",
+      "seed": 1304,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 1399,
+      "winsB": 601,
+      "draws": 0,
+      "firstWins": 1443,
+      "secondWins": 557,
+      "turns": {
+        "avg": 19.137,
+        "median": 18,
+        "max": 55
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.6937724259853139,
+      "netHearthDamage": {
+        "toA": 8.93,
+        "toB": 19.202
+      },
+      "cards": {
+        "norse_shieldmaiden": {
+          "deployedGames": 2415,
+          "deployments": 3542,
+          "winsWhenDeployed": 1189
+        },
+        "young_ubba": {
+          "deployedGames": 2783,
+          "deployments": 4131,
+          "winsWhenDeployed": 1416
+        },
+        "young_hvitserkr": {
+          "deployedGames": 2878,
+          "deployments": 4157,
+          "winsWhenDeployed": 1613
+        },
+        "young_ivarr": {
+          "deployedGames": 2809,
+          "deployments": 4153,
+          "winsWhenDeployed": 1426
+        },
+        "norse_berserker": {
+          "deployedGames": 2182,
+          "deployments": 2822,
+          "winsWhenDeployed": 1018
+        },
+        "young_ragnar": {
+          "deployedGames": 3159,
+          "deployments": 4676,
+          "winsWhenDeployed": 1654
+        },
+        "young_sigurdr": {
+          "deployedGames": 2397,
+          "deployments": 3427,
+          "winsWhenDeployed": 1245
+        },
+        "norse_archer": {
+          "deployedGames": 2318,
+          "deployments": 2990,
+          "winsWhenDeployed": 1131
+        },
+        "norse_spearman": {
+          "deployedGames": 2161,
+          "deployments": 2811,
+          "winsWhenDeployed": 1048
+        },
+        "young_bjorn": {
+          "deployedGames": 3062,
+          "deployments": 4574,
+          "winsWhenDeployed": 1609
+        },
+        "young_lagertha": {
+          "deployedGames": 2701,
+          "deployments": 4088,
+          "winsWhenDeployed": 1411
+        },
+        "norse_runecaster": {
+          "deployedGames": 1335,
+          "deployments": 1748,
+          "winsWhenDeployed": 413
+        },
+        "draugr": {
+          "deployedGames": 848,
+          "deployments": 848,
+          "winsWhenDeployed": 327
+        },
+        "norse_seer": {
+          "deployedGames": 1115,
+          "deployments": 1446,
+          "winsWhenDeployed": 376
+        },
+        "jotunn_warrior": {
+          "deployedGames": 918,
+          "deployments": 918,
+          "winsWhenDeployed": 332
+        },
+        "norse_hearthguard": {
+          "deployedGames": 1272,
+          "deployments": 1694,
+          "winsWhenDeployed": 436
+        }
+      },
+      "formations": {
+        "brothers_in_arms": {
+          "activeGames": 589,
+          "winsWhenActive": 468
+        },
+        "strength_and_cunning": {
+          "activeGames": 420,
+          "winsWhenActive": 372
+        },
+        "united_by_oath": {
+          "activeGames": 455,
+          "winsWhenActive": 375
+        },
+        "iron_bloodline": {
+          "activeGames": 123,
+          "winsWhenActive": 120
+        },
+        "brotherhood_of_steel": {
+          "activeGames": 140,
+          "winsWhenActive": 140
+        },
+        "ravens_gambit": {
+          "activeGames": 165,
+          "winsWhenActive": 157
+        }
+      },
+      "ms": 116588
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "experiment": "sidegrade",
+  "variant": "S3",
+  "note": "S1 + keyword trades re-priced: Guard and Ranged trades cost −1 HP instead of −1 Atk; Swift trades cost −1 Atk instead of −1 HP",
+  "patch": {
+    "note": "S1 + keyword trades re-priced: Guard and Ranged trades cost −1 HP instead of −1 Atk; Swift trades cost −1 Atk instead of −1 HP",
+    "specs": {
+      "vanguard": {
+        "attack": -1,
+        "health": 2
+      },
+      "warden": {
+        "attack": 0,
+        "health": -1
+      },
+      "skirmisher": {
+        "attack": -1,
+        "health": 0
+      }
+    },
+    "gods": {
+      "freyja": {
+        "attack": -1,
+        "health": 2
+      },
+      "tyr": {
+        "attack": 0,
+        "health": -1
+      },
+      "odin": {
+        "attack": 0,
+        "health": -1
+      },
+      "njordr": {
+        "attack": -1,
+        "health": 0
+      }
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "SG-marksman",
+      "group": "sidegrade",
+      "label": "Specialization marksman (all eligible cards, L3) vs undeveloped base, Jarl, formations off",
+      "seed": 1205,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 1114,
+      "winsB": 886,
+      "draws": 0,
+      "firstWins": 1538,
+      "secondWins": 462,
+      "turns": {
+        "avg": 20.0675,
+        "median": 19,
+        "max": 50
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.7236749273400928,
+      "netHearthDamage": {
+        "toA": 13.9095,
+        "toB": 16.0095
+      },
+      "cards": {
+        "norse_spearman": {
+          "deployedGames": 2294,
+          "deployments": 3016,
+          "winsWhenDeployed": 1118
+        },
+        "young_ivarr": {
+          "deployedGames": 2803,
+          "deployments": 3722,
+          "winsWhenDeployed": 1387
+        },
+        "draugr": {
+          "deployedGames": 1871,
+          "deployments": 1871,
+          "winsWhenDeployed": 922
+        },
+        "young_ubba": {
+          "deployedGames": 2822,
+          "deployments": 3661,
+          "winsWhenDeployed": 1388
+        },
+        "norse_shieldmaiden": {
+          "deployedGames": 2308,
+          "deployments": 3043,
+          "winsWhenDeployed": 1022
+        },
+        "jotunn_warrior": {
+          "deployedGames": 1991,
+          "deployments": 1991,
+          "winsWhenDeployed": 1047
+        },
+        "young_bjorn": {
+          "deployedGames": 2930,
+          "deployments": 3979,
+          "winsWhenDeployed": 1536
+        },
+        "norse_runecaster": {
+          "deployedGames": 2783,
+          "deployments": 3669,
+          "winsWhenDeployed": 1267
+        },
+        "young_lagertha": {
+          "deployedGames": 2674,
+          "deployments": 3620,
+          "winsWhenDeployed": 1383
+        },
+        "norse_archer": {
+          "deployedGames": 2409,
+          "deployments": 3142,
+          "winsWhenDeployed": 1106
+        },
+        "young_hvitserkr": {
+          "deployedGames": 2806,
+          "deployments": 3716,
+          "winsWhenDeployed": 1444
+        },
+        "young_sigurdr": {
+          "deployedGames": 2310,
+          "deployments": 3072,
+          "winsWhenDeployed": 1156
+        },
+        "norse_hearthguard": {
+          "deployedGames": 2683,
+          "deployments": 3568,
+          "winsWhenDeployed": 1321
+        },
+        "young_ragnar": {
+          "deployedGames": 3039,
+          "deployments": 4053,
+          "winsWhenDeployed": 1561
+        },
+        "norse_seer": {
+          "deployedGames": 2306,
+          "deployments": 2985,
+          "winsWhenDeployed": 1021
+        },
+        "norse_berserker": {
+          "deployedGames": 2362,
+          "deployments": 3138,
+          "winsWhenDeployed": 1074
+        }
+      },
+      "formations": {},
+      "ms": 127291
+    }
+  ]
+}

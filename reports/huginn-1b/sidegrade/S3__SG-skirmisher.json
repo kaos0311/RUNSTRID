@@ -1,0 +1,157 @@
+{
+  "experiment": "sidegrade",
+  "variant": "S3",
+  "note": "S1 + keyword trades re-priced: Guard and Ranged trades cost −1 HP instead of −1 Atk; Swift trades cost −1 Atk instead of −1 HP",
+  "patch": {
+    "note": "S1 + keyword trades re-priced: Guard and Ranged trades cost −1 HP instead of −1 Atk; Swift trades cost −1 Atk instead of −1 HP",
+    "specs": {
+      "vanguard": {
+        "attack": -1,
+        "health": 2
+      },
+      "warden": {
+        "attack": 0,
+        "health": -1
+      },
+      "skirmisher": {
+        "attack": -1,
+        "health": 0
+      }
+    },
+    "gods": {
+      "freyja": {
+        "attack": -1,
+        "health": 2
+      },
+      "tyr": {
+        "attack": 0,
+        "health": -1
+      },
+      "odin": {
+        "attack": 0,
+        "health": -1
+      },
+      "njordr": {
+        "attack": -1,
+        "health": 0
+      }
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "SG-skirmisher",
+      "group": "sidegrade",
+      "label": "Specialization skirmisher (all eligible cards, L3) vs undeveloped base, Jarl, formations off",
+      "seed": 1204,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 816,
+      "winsB": 1184,
+      "draws": 0,
+      "firstWins": 1436,
+      "secondWins": 564,
+      "turns": {
+        "avg": 20.919,
+        "median": 21,
+        "max": 50
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.7119343266537295,
+      "netHearthDamage": {
+        "toA": 17.312,
+        "toB": 13.7585
+      },
+      "cards": {
+        "norse_shieldmaiden": {
+          "deployedGames": 2481,
+          "deployments": 3293,
+          "winsWhenDeployed": 1139
+        },
+        "young_hvitserkr": {
+          "deployedGames": 2986,
+          "deployments": 4039,
+          "winsWhenDeployed": 1586
+        },
+        "young_bjorn": {
+          "deployedGames": 3025,
+          "deployments": 4142,
+          "winsWhenDeployed": 1639
+        },
+        "young_ubba": {
+          "deployedGames": 2919,
+          "deployments": 3890,
+          "winsWhenDeployed": 1458
+        },
+        "young_sigurdr": {
+          "deployedGames": 2489,
+          "deployments": 3376,
+          "winsWhenDeployed": 1204
+        },
+        "jotunn_warrior": {
+          "deployedGames": 2097,
+          "deployments": 2097,
+          "winsWhenDeployed": 1103
+        },
+        "young_lagertha": {
+          "deployedGames": 2796,
+          "deployments": 3752,
+          "winsWhenDeployed": 1436
+        },
+        "norse_spearman": {
+          "deployedGames": 2512,
+          "deployments": 3341,
+          "winsWhenDeployed": 1251
+        },
+        "norse_seer": {
+          "deployedGames": 2481,
+          "deployments": 3322,
+          "winsWhenDeployed": 1156
+        },
+        "young_ragnar": {
+          "deployedGames": 3045,
+          "deployments": 4045,
+          "winsWhenDeployed": 1575
+        },
+        "draugr": {
+          "deployedGames": 2022,
+          "deployments": 2022,
+          "winsWhenDeployed": 974
+        },
+        "young_ivarr": {
+          "deployedGames": 2908,
+          "deployments": 3865,
+          "winsWhenDeployed": 1454
+        },
+        "norse_archer": {
+          "deployedGames": 2557,
+          "deployments": 3420,
+          "winsWhenDeployed": 1191
+        },
+        "norse_runecaster": {
+          "deployedGames": 2900,
+          "deployments": 3924,
+          "winsWhenDeployed": 1348
+        },
+        "norse_berserker": {
+          "deployedGames": 2470,
+          "deployments": 3310,
+          "winsWhenDeployed": 1151
+        },
+        "norse_hearthguard": {
+          "deployedGames": 2847,
+          "deployments": 3883,
+          "winsWhenDeployed": 1431
+        }
+      },
+      "formations": {},
+      "ms": 140995
+    }
+  ]
+}

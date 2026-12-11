@@ -1,0 +1,103 @@
+{
+  "experiment": "first",
+  "variant": "P1",
+  "note": "Second player draws +2 cards",
+  "patch": {
+    "note": "Second player draws +2 cards",
+    "rules": {
+      "secondPlayerBonusCards": 2
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "FP-WB",
+      "group": "first",
+      "label": "Starter Warband mirror, Jarl",
+      "seed": 1104,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 974,
+      "winsB": 1026,
+      "draws": 0,
+      "firstWins": 1396,
+      "secondWins": 604,
+      "turns": {
+        "avg": 20.552,
+        "median": 19,
+        "max": 54
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.6854353811260377,
+      "netHearthDamage": {
+        "toA": 15.476,
+        "toB": 14.8215
+      },
+      "cards": {
+        "norse_spearman": {
+          "deployedGames": 2442,
+          "deployments": 3232,
+          "winsWhenDeployed": 1250
+        },
+        "young_ubba": {
+          "deployedGames": 3333,
+          "deployments": 5579,
+          "winsWhenDeployed": 1658
+        },
+        "young_bjorn": {
+          "deployedGames": 3441,
+          "deployments": 5885,
+          "winsWhenDeployed": 1782
+        },
+        "young_ragnar": {
+          "deployedGames": 3584,
+          "deployments": 6152,
+          "winsWhenDeployed": 1799
+        },
+        "norse_berserker": {
+          "deployedGames": 2435,
+          "deployments": 3235,
+          "winsWhenDeployed": 1162
+        },
+        "young_lagertha": {
+          "deployedGames": 3149,
+          "deployments": 5392,
+          "winsWhenDeployed": 1629
+        },
+        "young_hvitserkr": {
+          "deployedGames": 3357,
+          "deployments": 5718,
+          "winsWhenDeployed": 1734
+        },
+        "norse_archer": {
+          "deployedGames": 2559,
+          "deployments": 3315,
+          "winsWhenDeployed": 1226
+        },
+        "young_ivarr": {
+          "deployedGames": 3296,
+          "deployments": 5607,
+          "winsWhenDeployed": 1622
+        },
+        "norse_shieldmaiden": {
+          "deployedGames": 2851,
+          "deployments": 4818,
+          "winsWhenDeployed": 1321
+        },
+        "young_sigurdr": {
+          "deployedGames": 2898,
+          "deployments": 4897,
+          "winsWhenDeployed": 1475
+        }
+      },
+      "formations": {},
+      "ms": 128609
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "experiment": "sidegrade",
+  "variant": "S0",
+  "note": "Baseline sidegrades",
+  "patch": {
+    "note": "Baseline sidegrades"
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "SG-vanguard",
+      "group": "sidegrade",
+      "label": "Specialization vanguard (all eligible cards, L3) vs undeveloped base, Jarl, formations off",
+      "seed": 1201,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 257,
+      "winsB": 1743,
+      "draws": 0,
+      "firstWins": 1157,
+      "secondWins": 843,
+      "turns": {
+        "avg": 22.105,
+        "median": 22,
+        "max": 50
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.6842280193528649,
+      "netHearthDamage": {
+        "toA": 23.6075,
+        "toB": 7.865
+      },
+      "cards": {
+        "norse_berserker": {
+          "deployedGames": 2476,
+          "deployments": 3353,
+          "winsWhenDeployed": 1114
+        },
+        "young_hvitserkr": {
+          "deployedGames": 2936,
+          "deployments": 4003,
+          "winsWhenDeployed": 1496
+        },
+        "young_ragnar": {
+          "deployedGames": 3147,
+          "deployments": 4307,
+          "winsWhenDeployed": 1604
+        },
+        "young_bjorn": {
+          "deployedGames": 3106,
+          "deployments": 4179,
+          "winsWhenDeployed": 1656
+        },
+        "young_ivarr": {
+          "deployedGames": 2935,
+          "deployments": 3960,
+          "winsWhenDeployed": 1405
+        },
+        "norse_runecaster": {
+          "deployedGames": 2921,
+          "deployments": 3986,
+          "winsWhenDeployed": 1349
+        },
+        "norse_seer": {
+          "deployedGames": 2481,
+          "deployments": 3280,
+          "winsWhenDeployed": 1077
+        },
+        "norse_shieldmaiden": {
+          "deployedGames": 2385,
+          "deployments": 3240,
+          "winsWhenDeployed": 994
+        },
+        "young_ubba": {
+          "deployedGames": 2935,
+          "deployments": 4011,
+          "winsWhenDeployed": 1418
+        },
+        "draugr": {
+          "deployedGames": 2046,
+          "deployments": 2046,
+          "winsWhenDeployed": 1002
+        },
+        "norse_archer": {
+          "deployedGames": 2429,
+          "deployments": 3288,
+          "winsWhenDeployed": 1085
+        },
+        "young_lagertha": {
+          "deployedGames": 2806,
+          "deployments": 3849,
+          "winsWhenDeployed": 1423
+        },
+        "norse_spearman": {
+          "deployedGames": 2436,
+          "deployments": 3244,
+          "winsWhenDeployed": 1142
+        },
+        "norse_hearthguard": {
+          "deployedGames": 2922,
+          "deployments": 4004,
+          "winsWhenDeployed": 1392
+        },
+        "young_sigurdr": {
+          "deployedGames": 2405,
+          "deployments": 3225,
+          "winsWhenDeployed": 1092
+        },
+        "jotunn_warrior": {
+          "deployedGames": 2153,
+          "deployments": 2153,
+          "winsWhenDeployed": 1135
+        }
+      },
+      "formations": {},
+      "ms": 159299
+    }
+  ]
+}

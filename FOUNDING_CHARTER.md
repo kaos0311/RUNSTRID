@@ -26,6 +26,17 @@ priority over monetization.
 15. Opening animations never influence what a pack contains. Rewards are claimed exactly once.
 16. Every discovered item keeps its own identity, development record and acquisition history.
 
+17. Paid collections and optional subscriptions provide only explicitly disclosed cosmetics. Never sold:
+    Rune Magic, resources, functional cards, acquisition advantages or progression acceleration.
+18. All compatible purchased and earned cosmetics support modular mix-and-match customization.
+19. Concessions, automated farming and invalid battles generate no progression rewards. Meaningful
+    completed battles, including legitimate defeats, are rewarded.
+20. No daily login requirements, energy limits, paid acceleration or compulsory play schedules.
+21. Rune Magic never replaces experience, verified accomplishments or player decisions in significant development.
+22. Divine affiliation is permanent. Any future specialization retraining must be earned through play.
+23. HOF (future homestead): no paid functional advantages, no artificial waiting gates, and no mandatory
+    participation for competitive viability.
+
 ## Development standards
 KISS; modular and maintainable; minimal dependencies; functional systems before elaborate animation;
 combat logic, interface, persistent data and cosmetic rendering kept separate; card data, abilities,

@@ -63,7 +63,7 @@ export function checkInvariants(s: BattleState): string[] {
     const p = s.players[side];
     if (p.board.length > RULES.battlefieldSize) errs.push(`${side} board ${p.board.length} > ${RULES.battlefieldSize}`);
     if (p.hand.length > RULES.maxHandSize) errs.push(`${side} hand ${p.hand.length} > ${RULES.maxHandSize}`);
-    if (p.rune < 0 || p.rune > p.runeMax || p.runeMax > RULES.runeCap) errs.push(`${side} rune ${p.rune}/${p.runeMax}`);
+    if (p.rune < 0 || p.rune > p.runeMax + RULES.secondPlayerFirstTurnRune || p.runeMax > RULES.runeCap) errs.push(`${side} rune ${p.rune}/${p.runeMax}`);
     if (p.hearth > RULES.maxHearth) errs.push(`${side} hearth ${p.hearth} > max`);
     if (!s.winner && p.hearth <= 0) errs.push(`${side} hearth ${p.hearth} but no winner`);
     const groups = new Map<string, string[]>();

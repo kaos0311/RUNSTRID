@@ -2,21 +2,34 @@
 
 ## M1A — Verification & stabilization (done, see MILESTONE_1A_AAR.md)
 
+## M1B — HUGINN combat balance & competitive integrity (investigation done, see MILESTONE_1B_AAR.md; awaiting decisions R1–R9, then a confirmation run)
+Investigate:
+- first-player advantage;
+- attack vs health valuation;
+- specialization and divine affiliation imbalance;
+- Trinity dominance;
+- named heroes vs standard warriors;
+- Guard stalemates.
+Uses controlled, reproducible experiments with the baseline preserved (tag `milestone-1a-baseline`).
+No experimental change is adopted without founder approval. Ends with MILESTONE_1B_AAR.md.
+
 ## M2 — Depth of play (gated: founder decisions on BF1 first-player compensation and BF2 sidegrade re-pricing, then HUGINN re-run)
 - Bespoke Trinity/Duality abilities (replacing, never stacking) with cooldowns.
 - Interactive MUNINN tutorial battle; on-board hints for beginners (toggleable).
 - MÍMIR: richer adaptation (deployment patterns), developed AI warbands for advanced difficulty.
 - HUGINN: batch reports per card, saved balance snapshots in BALANCE_REGISTER.
 
-## FUND — Discovery & rewards (approved requirement; slice and milestone need approval)
-Design: `FUND_DESIGN.md`. Proposed order after review:
-1. Founder review of reward pools, frequencies, Rune Magic costs and the first slice.
+## FUND — Discovery & rewards (architecture and first slice approved; starts only after M1B is accepted)
+Design: `FUND_DESIGN.md` §0. Order:
+1. Done: founder review 1 (architecture, first slice, provisional triggers, RÚN and Norns' Choice rules).
 2. Server grant/generation/claim pipeline plus claim ledger (with idempotency and restoration tests).
 3. Pack inventory and opening experience (seals, reveals, skip, quick, bulk, Norns' Choice, MUNINN hints).
 4. New content classes (creatures, blessings, sacrifices, relics, structures), each after its own rules
    approval and HUGINN balance runs.
 
-## HOF — Persistent homestead (proposed; record only, no scope approved)
+## RÚN — Rune Magic development system (proposed; economy review required before any development gating)
+
+## HOF — Persistent homestead (architectural planning only; not in the next milestone)
 
 ## M3 — Ownership & recognition
 - HEIÐR profile titles and achievement showcase.

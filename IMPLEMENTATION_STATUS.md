@@ -22,6 +22,12 @@ Legend: ✅ completed & automatically tested · 🟢 completed, verified in brow
 | — | HUGINN headless harness (`src/game/harness.ts`, `scripts/huginn-suite.ts`) | ✅ | harness tests, 100k run |
 | — | MUNINN text guide | 🟢 | — |
 
+## Milestone 1B: balance investigation (complete; nothing adopted)
+- `scripts/huginn-1b.ts` and `huginn-1b-report.ts`: controlled, reproducible experiments with in-process patches only.
+- `RULES` levers `firstPlayerSkipsFirstDraw`, `secondPlayerFirstTurnRune` and `suddenDeathFromTurn`: **default OFF**,
+  test-covered, used only by HUGINN. Players see the Milestone 1A rules unchanged.
+- Recommendations R1–R9 await the founder (MILESTONE_1B_AAR.md).
+
 ## Known limitations
 Client-authoritative combat (local PvE only) · profile key is an identifier, not a password ·
 formation bonuses are provisional placeholders for relationship abilities · MÍMIR: greedy heuristics,

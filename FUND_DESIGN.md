@@ -5,6 +5,71 @@ probabilities, resource costs and implementation milestones are **proposals awai
 Prerequisite satisfied: Milestone 1A verification complete (see MILESTONE_1A_AAR.md).
 Combat mechanics are not modified by this document. No production monetization is introduced.
 
+## 0. Founder review decisions (FUND review 1): these override the proposals below
+**Approved architecture**
+- Pack contents are decided and permanently recorded when the pack is earned.
+- Opening animations cannot influence reward outcomes.
+- Permanent pack acquisition and claim records; transactional claiming.
+- No duplicate rewards through refreshing, interruption, repeated claiming, import or backup restoration.
+- Persistent unopened pack inventory.
+- Fixed Norns' Choice options that cannot be rerolled.
+- Individual reveals, interactive rune seals, themed presentations, quick reveal and bulk opening.
+- MUNINN guidance identifying potential development opportunities and compatible formations.
+- Independent acquisition histories for every applicable item.
+
+**Approved first implementation slice**: starts only after Milestone 1B is completed and accepted.
+- The existing 16 base identities, as independently identifiable duplicate copies.
+- Earned gameplay packs, free entry-level modular cosmetics and a generic persistent Rune Magic inventory.
+- Interactive opening ceremonies, Norns' Choice, acquisition history, and reliable claim and persistence.
+- No new functional card types until their gameplay rules are separately approved.
+
+**Provisional acquisition examples** (experimental starting values, not final frequencies)
+| Trigger | Pack |
+|---|---|
+| First tutorial completion | Starter Discovery Pack |
+| Three meaningful completed battles (legitimate defeats count) | Warrior's Chest |
+| Five meaningful tactical accomplishments | Runecaster's Satchel |
+| Campaign chapter completion | Saga Chronicle |
+| Exploration milestones | Wanderer's Satchel |
+| Divine trials | Divine Offering |
+| Exceptional accomplishments | Norns' Choice |
+
+- Concessions, automated farming and invalid battles generate no progression rewards.
+- No daily login requirements, energy limits, paid acceleration or compulsory play schedules.
+- Targeted gameplay acquisition paths are provided alongside randomized earned packs.
+
+**RÚN, the proposed Rune Magic development system** (not implemented)
+- Three resources stay independent:
+  - **Rune Power** is the temporary combat resource.
+  - **Rune Magic** is the persistent development resource.
+  - **Material resources** are for crafting and construction.
+- Rune Magic will eventually *initiate* eligible development and ritual processes. Experience, verified
+  accomplishments and player decisions remain necessary; Rune Magic never replaces accomplishment requirements.
+- Proposed categories: Awakening, Mastery, Kinship, Unity, Wisdom, Valor, Renewal, Devotion, Destiny, Preservation.
+- No Rune Magic requirement is added to the existing development process until the development economy
+  is separately reviewed and approved. In the first FUND slice, Rune Magic is a generic inventory only.
+- Rune Magic and all functional resources stay obtainable through free gameplay.
+
+**Norns' Choice: three fixed options per offer**
+| Norn | Offers |
+|---|---|
+| Urðr (what was) | familiar warriors, duplicates and existing legacy development opportunities |
+| Verðandi (what is) | complementary cards and resources supporting existing decks or development plans |
+| Skuld (what shall be) | new characters and unexplored development opportunities |
+
+- When a category has no eligible discoveries left, it offers a meaningful fallback, for example
+  Rune Magic or a complementary copy chosen by the Verðandi rule. It never shows an empty or duplicate option.
+- Options are fixed when the offer is earned; no rerolling or manipulation.
+
+**HOF**: architectural planning only (see §11). It is not implemented in the next milestone.
+
+**Commercial**
+- All functional rewards are free through play.
+- Paid collections and optional subscriptions provide only explicitly disclosed cosmetics.
+- Never sold: randomized loot boxes, Rune Magic, resources, functional cards, acquisition advantages
+  or progression acceleration.
+- All compatible purchased and earned cosmetics mix and match.
+
 ## 1. Approved requirements (recorded verbatim in intent)
 - FUND is the permanent system for card discovery, pack opening and reward acquisition.
 - Earned gameplay packs may contain: named heroes; standard warriors and hero-support units;
@@ -62,7 +127,7 @@ Reveal intensity is chosen by discovery type, never by a rarity tier:
 - Additional copies → quick reveal with their unique serial and empty saga ("unproven").
 Local rarity (SAGA) is unaffected: new copies start undeveloped.
 
-## 5. Norns' Choice (proposal)
+## 5. Norns' Choice (original proposal, superseded by the Urðr/Verðandi/Skuld rule in §0)
 The final slot of a pack shows three options generated with the pack seed (stored in the manifest);
 the player chooses one at claim time. The choice is recorded in the acquisition history. Options cannot
 be rerolled. Optional extension for review: spend saga fragments to set one option to a chosen identity
@@ -118,7 +183,10 @@ identities, Forge items and a Rune Magic counter that has no effect until ARFR g
 - Compatibility: new copies flow through ARFR, GUÐBAND ledger, SAGA rarity, ÆTT reports and the Forge.
 - UX: desktop and mobile reveal flows; reduced-motion and audio-off options.
 
-## 11. HOF — proposed persistent homestead system (record only, NOT to be implemented)
+## 11. HOF — persistent homestead (architectural planning approved; NOT to be implemented next milestone)
+Intended scope: a persistent, customizable player homestead supporting warrior management, crafting,
+exploration, resources, divine rituals and personal saga history. Fixed constraints: no paid functional
+advantages, no artificial waiting gates, and no mandatory homestead participation for competitive viability.
 A persistent player homestead (e.g. a longhouse and settlement) built from FUND structures, resources and
 historical/mythological homesteads. It would display relics and the player's saga and could later
 connect to ÞING clans. Constraints carried forward: no competitive combat advantage; anything functional

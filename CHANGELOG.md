@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 — Milestone 1B: HUGINN balance investigation (2026-12-11)
+- Founder FUND review decisions recorded (FUND_DESIGN §0, GAME_DESIGN, FOUNDING_CHARTER 17–23, ROADMAP).
+- Added default-off experiment levers (first-draw skip, second-player first-turn rune, Fimbulwinter),
+  the 1B experiment runner and report generator, and 4 lever tests.
+- 363,000 simulated battles; findings and R1–R9 in MILESTONE_1B_AAR.md. **No balance value changed.**
+- Baseline tag `milestone-1a-baseline`.
+
 ## 0.1.2 — FUND design recorded (docs only)
 - Approved FUND requirements recorded in GAME_DESIGN.md, FOUNDING_CHARTER.md and ROADMAP.md; proposals in FUND_DESIGN.md.
 - HOF recorded as a proposal. No code, combat or monetization changes.

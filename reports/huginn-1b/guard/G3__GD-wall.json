@@ -1,0 +1,141 @@
+{
+  "experiment": "guard",
+  "variant": "G3",
+  "note": "Fimbulwinter anti-stall from turn 30",
+  "patch": {
+    "note": "Fimbulwinter anti-stall from turn 30",
+    "rules": {
+      "suddenDeathFromTurn": 30
+    }
+  },
+  "scale": 1,
+  "results": [
+    {
+      "id": "GD-wall",
+      "group": "guard",
+      "label": "Guard wall mirror: every card Týr (+Warden where allowed), Jarl",
+      "seed": 1502,
+      "games": 2000,
+      "completed": 2000,
+      "winsA": 1012,
+      "winsB": 988,
+      "draws": 0,
+      "firstWins": 1280,
+      "secondWins": 720,
+      "turns": {
+        "avg": 35.0095,
+        "median": 36,
+        "max": 42
+      },
+      "stalledAtTurnLimit": 0,
+      "actionCapHits": 0,
+      "invalidStates": 0,
+      "invalidSamples": [],
+      "exceptions": 0,
+      "exceptionSamples": [],
+      "illegalAttemptsRejected": 0,
+      "runeUtilization": 0.5265652953455993,
+      "netHearthDamage": {
+        "toA": 18.2995,
+        "toB": 18.556
+      },
+      "cards": {
+        "norse_archer": {
+          "deployedGames": 3195,
+          "deployments": 4941,
+          "winsWhenDeployed": 1308
+        },
+        "young_ivarr": {
+          "deployedGames": 3692,
+          "deployments": 5870,
+          "winsWhenDeployed": 1815
+        },
+        "young_bjorn": {
+          "deployedGames": 3756,
+          "deployments": 6034,
+          "winsWhenDeployed": 1913
+        },
+        "norse_seer": {
+          "deployedGames": 3304,
+          "deployments": 5027,
+          "winsWhenDeployed": 1511
+        },
+        "norse_berserker": {
+          "deployedGames": 3237,
+          "deployments": 5071,
+          "winsWhenDeployed": 1341
+        },
+        "young_hvitserkr": {
+          "deployedGames": 3699,
+          "deployments": 5905,
+          "winsWhenDeployed": 1827
+        },
+        "young_ubba": {
+          "deployedGames": 3684,
+          "deployments": 5868,
+          "winsWhenDeployed": 1817
+        },
+        "norse_hearthguard": {
+          "deployedGames": 3592,
+          "deployments": 5684,
+          "winsWhenDeployed": 1687
+        },
+        "young_sigurdr": {
+          "deployedGames": 3264,
+          "deployments": 5108,
+          "winsWhenDeployed": 1407
+        },
+        "young_ragnar": {
+          "deployedGames": 3786,
+          "deployments": 6185,
+          "winsWhenDeployed": 1959
+        },
+        "norse_spearman": {
+          "deployedGames": 3305,
+          "deployments": 5177,
+          "winsWhenDeployed": 1418
+        },
+        "jotunn_warrior": {
+          "deployedGames": 2954,
+          "deployments": 2954,
+          "winsWhenDeployed": 1567
+        },
+        "norse_runecaster": {
+          "deployedGames": 3650,
+          "deployments": 5841,
+          "winsWhenDeployed": 1723
+        },
+        "draugr": {
+          "deployedGames": 2865,
+          "deployments": 2865,
+          "winsWhenDeployed": 1325
+        },
+        "young_lagertha": {
+          "deployedGames": 3682,
+          "deployments": 5849,
+          "winsWhenDeployed": 1800
+        },
+        "norse_shieldmaiden": {
+          "deployedGames": 3276,
+          "deployments": 5070,
+          "winsWhenDeployed": 1371
+        }
+      },
+      "formations": {
+        "strength_and_cunning": {
+          "activeGames": 1763,
+          "winsWhenActive": 1186
+        },
+        "brothers_in_arms": {
+          "activeGames": 862,
+          "winsWhenActive": 569
+        },
+        "united_by_oath": {
+          "activeGames": 1670,
+          "winsWhenActive": 1125
+        }
+      },
+      "ms": 153850
+    }
+  ]
+}

@@ -35,4 +35,4 @@ Fixtures: tests/fixtures/m1a-developed-save.json (serials 1,4,7 at L3 Vanguard; 
 m1a-impossible-save.json (rejected), m1a-not-json.json.
 
 ## Tests
-`cd frontend && yarn test` (Vitest, 60) · `cd backend && pytest` (8, isolated slots) · HUGINN: `npx vite-node scripts/huginn-suite.ts -- 1`.
+`cd frontend && yarn test` (Vitest, 64) · `cd backend && pytest` (8, isolated slots) · HUGINN: `npx vite-node scripts/huginn-suite.ts -- 1`; M1B experiments `scripts/huginn-1b.ts` (RULES levers default off).
