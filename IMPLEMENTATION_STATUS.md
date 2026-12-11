@@ -28,6 +28,16 @@ Legend: ✅ completed & automatically tested · 🟢 completed, verified in brow
   test-covered, used only by HUGINN. Players see the Milestone 1A rules unchanged.
 - Recommendations R1–R9 await the founder (MILESTONE_1B_AAR.md).
 
+## Milestone 1C: provisional balance default (implemented; certification partial)
+- Defaults in data files. `data/balance.ts` provides profiles (`m1c` default, `m1a` rollback, experimental)
+  and `applyBalancePatch` (undoable).
+- Development safeguards (attack floor, duplicate keywords) with full disclosure in the card sheet and
+  the oath dialog. Copies developed under earlier rules are preserved.
+- Fimbulwinter remains experimental and off: round-based, simultaneous, warning at turn 30.
+- HUGINN-only scripted policies (aggressive, defensive, efficient, random-legal). MÍMIR is unchanged.
+- Not implemented (by scope): advanced MÍMIR, FUND, RÚN economy, retraining, HOF, multiplayer,
+  monetization, deployment, divine ability system.
+
 ## Known limitations
 Client-authoritative combat (local PvE only) · profile key is an identifier, not a password ·
 formation bonuses are provisional placeholders for relationship abilities · MÍMIR: greedy heuristics,

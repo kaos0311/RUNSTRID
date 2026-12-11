@@ -1,6 +1,27 @@
 # Test Results — actual runs
 
-## Milestone 1B (2026-12-11 UTC): latest
+## Milestone 1C (2026-12-11 UTC): latest
+- **Vitest 79/79** (7 files). New file `m1c.test.ts` (16 tests) covers:
+  - authorized values and rollback exactness;
+  - opening Rune Power;
+  - attack floor, its no-free-benefit rule and the nonAttacking exemption;
+  - Týr against every base card;
+  - duplicate keywords across every combination;
+  - all reachable specialization + god pairs;
+  - earlier-rule copies;
+  - Law of Three;
+  - Fimbulwinter warning, simultaneity, draw and determinism;
+  - action-log replay.
+
+  `levers.test.ts` was updated for the M1C defaults and round-based frost. Two old tests changed
+  wording or intent for approved rule changes (see AAR §9).
+- **Backend pytest 9/9** (+ M1C save compatibility). Typecheck clean · build success · lint 0 errors / 4 warnings.
+- HUGINN 1C: 497,600/497,600 battles, 0 invalid states, 0 exceptions, 0 loop hits, 35,625 CPU-s.
+- Browser (public URL): saga, battle (second player 2/1 Rune Power), save import, development previews,
+  disabled Týr with its reason, oath summary, earlier-rules notice. No errors.
+- **Human playtests: not conducted** (protocol in PLAYTEST_PROTOCOL.md).
+
+## Milestone 1B (2026-12-11 UTC)
 - Vitest **64/64**: the 60 below plus `levers.test.ts` (4: experiment levers off by default; skip-draw,
   second-player rune and Fimbulwinter behave as specified).
 - Backend pytest 8/8 · typecheck clean · build success · lint 0 errors / 4 warnings.

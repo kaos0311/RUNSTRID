@@ -45,6 +45,8 @@ export interface CardDef {
   turnStart?: Effect[];
   active?: ActiveAbility;
   specializations: string[];
+  /** Intentionally non-attacking support/structure (future). Exempt from the minimum development attack. */
+  nonAttacking?: boolean;
   sagaTitle: string;
   art: string;
   flavor: string;

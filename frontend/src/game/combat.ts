@@ -348,12 +348,23 @@ function finalize(s: BattleState, conceded = false) {
   log(s, null, s.winner === "draw" ? "The battle ends in a draw." : s.winner === "player" ? "Victory!" : "Defeat.");
 }
 
+/** Fimbulwinter frost for a round starting on this turn (first-player turns are odd): 0 when off or not yet active.
+ *  Begins with the first round starting on or after RULES.suddenDeathFromTurn, then rises by 1 per round. */
+export function fimbulwinterDamage(turn: number): number {
+  const from = RULES.suddenDeathFromTurn;
+  if (from <= 0 || turn % 2 === 0) return 0;
+  const first = from % 2 === 1 ? from : from + 1;
+  return turn >= first ? (turn - first) / 2 + 1 : 0;
+}
+
 function startTurn(s: BattleState, side: Side) {
   s.turn += 1;
   s.active = side;
   const p = s.players[side];
   p.runeMax = Math.min(RULES.runeCap, p.runeMax + 1);
-  p.rune = p.runeMax + (side !== s.first && s.turn === 2 ? RULES.secondPlayerFirstTurnRune : 0);
+  const opening = side !== s.first && s.turn === 2 ? RULES.secondPlayerFirstTurnRune : 0;
+  p.rune = p.runeMax + opening;
+  if (opening > 0) log(s, side, `Second-player compensation: +${opening} Rune Power this turn only.`);
   for (const u of p.board) {
     u.exhausted = false;
     u.attacksLeft = 1;
@@ -361,10 +372,15 @@ function startTurn(s: BattleState, side: Side) {
     u.cooldown = Math.max(0, u.cooldown - 1);
   }
   if (!(RULES.firstPlayerSkipsFirstDraw && s.turn === 1)) drawCard(s, side);
-  if (RULES.suddenDeathFromTurn > 0 && s.turn >= RULES.suddenDeathFromTurn) {
-    const dmg = Math.floor((s.turn - RULES.suddenDeathFromTurn) / 2) + 1;
-    damageHearth(s, null, side, dmg);
-    log(s, side, `Fimbulwinter — the Hearth suffers ${dmg} damage.`);
+  if (RULES.suddenDeathFromTurn > 0 && s.turn === Math.max(1, RULES.suddenDeathFromTurn - RULES.suddenDeathWarningTurns))
+    log(s, null, `Fimbulwinter approaches: from turn ${RULES.suddenDeathFromTurn}, both Hearths suffer rising frost damage at the start of every round.`);
+  const fw = fimbulwinterDamage(s.turn);
+  if (fw > 0 && side === s.first) {
+    // Round-based and simultaneous: both Hearths take the same damage at the start of each round, so
+    // neither seat is hit first. If both fall, checkWinner declares a draw.
+    damageHearth(s, null, "player", fw);
+    damageHearth(s, null, "ai", fw);
+    log(s, null, `Fimbulwinter — both Hearths suffer ${fw} damage.`);
   }
   for (const u of [...p.board]) runEffects(s, u, CARD_DEFS[u.baseId].turnStart);
   resolveDeaths(s);

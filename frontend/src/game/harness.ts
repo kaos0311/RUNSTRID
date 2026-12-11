@@ -8,6 +8,8 @@ import {
   createBattle,
   legalAttackTargets,
   RuleError,
+  hasKeyword,
+  unitAttack,
   unitHealth,
   type Action,
   type BattleCardInput,
@@ -23,7 +25,10 @@ import { runAiTurn, type Difficulty } from "./mimir";
 import { nextRandom } from "./rng";
 import { createCardCopy } from "./collection";
 
-export type Agent = Difficulty | "random";
+/** HUGINN-only scripted policies (not MÍMIR): used to check that balance holds across play styles. */
+export type Policy = "aggressive" | "defensive" | "efficient" | "randomLegal";
+export const POLICIES: Policy[] = ["aggressive", "defensive", "efficient", "randomLegal"];
+export type Agent = Difficulty | "random" | Policy;
 export interface Contestant { label: string; deck: BattleCardInput[]; agent: Agent }
 export interface MatchSpec { a: Contestant; b: Contestant; disableA?: boolean; disableB?: boolean }
 export interface BatchSpec {
@@ -63,7 +68,9 @@ export function checkInvariants(s: BattleState): string[] {
     const p = s.players[side];
     if (p.board.length > RULES.battlefieldSize) errs.push(`${side} board ${p.board.length} > ${RULES.battlefieldSize}`);
     if (p.hand.length > RULES.maxHandSize) errs.push(`${side} hand ${p.hand.length} > ${RULES.maxHandSize}`);
-    if (p.rune < 0 || p.rune > p.runeMax + RULES.secondPlayerFirstTurnRune || p.runeMax > RULES.runeCap) errs.push(`${side} rune ${p.rune}/${p.runeMax}`);
+    // Opening bonus: usable on the second player's first turn (2); unspent leftovers remain visible but unusable on turn 3.
+    const bonus = side !== s.first && (s.turn === 2 || (s.turn === 3 && s.active !== side)) ? RULES.secondPlayerFirstTurnRune : 0;
+    if (p.rune < 0 || p.rune > p.runeMax + bonus || p.runeMax > RULES.runeCap) errs.push(`${side} rune ${p.rune}/${p.runeMax}`);
     if (p.hearth > RULES.maxHearth) errs.push(`${side} hearth ${p.hearth} > max`);
     if (!s.winner && p.hearth <= 0) errs.push(`${side} hearth ${p.hearth} but no winner`);
     const groups = new Map<string, string[]>();
@@ -91,7 +98,7 @@ function pick<T>(r: { rng: number }, arr: T[]): T {
   return arr[Math.floor(nextRandom(r) * arr.length)];
 }
 
-function legalActions(s: BattleState, side: Side): Action[] {
+export function legalActions(s: BattleState, side: Side): Action[] {
   const p = s.players[side];
   const out: Action[] = [{ type: "endTurn", side }];
   if (p.board.length < RULES.battlefieldSize)
@@ -132,6 +139,68 @@ function runRandomTurn(s: BattleState, side: Side, r: { rng: number }, counters:
     const acts = legalActions(cur, side);
     const a = acts.length > 1 && nextRandom(r) < 0.85 ? pick(r, acts.slice(1)) : acts[0];
     cur = applyAction(cur, a);
+    steps.push(cur);
+  }
+  if (!cur.winner && cur.active === side) {
+    cur = applyAction(cur, { type: "endTurn", side });
+    steps.push(cur);
+  }
+  return steps;
+}
+
+// ---------- scripted policies ----------
+
+function unitOf(s: BattleState, uid: string) {
+  return s.players.player.board.find((u) => u.uid === uid) ?? s.players.ai.board.find((u) => u.uid === uid)!;
+}
+
+function choosePolicyAction(s: BattleState, side: Side, policy: Policy, r: { rng: number }): Action {
+  const acts = legalActions(s, side);
+  const end = acts[0];
+  const rest = acts.slice(1);
+  if (!rest.length) return end;
+  if (policy === "randomLegal") return nextRandom(r) < 0.9 ? pick(r, rest) : end;
+  const p = s.players[side];
+  const plays = rest.filter((a): a is Extract<Action, { type: "play" }> => a.type === "play");
+  const attacks = rest.filter((a): a is Extract<Action, { type: "attack" }> => a.type === "attack");
+  const abilities = rest.filter((a) => a.type === "ability");
+  const def = (uid: string) => CARD_DEFS[p.hand.find((c) => c.uid === uid)!.baseId];
+  const by = <T,>(xs: T[], f: (x: T) => number) => [...xs].sort((a, b) => f(b) - f(a))[0];
+  if (abilities.length) return abilities[0];
+  if (plays.length) {
+    if (policy === "aggressive") return by(plays, (a) => def(a.cardUid).attack * 10 + def(a.cardUid).cost);
+    if (policy === "defensive") return by(plays, (a) => (def(a.cardUid).keywords.includes("guard") ? 100 : 0) + def(a.cardUid).health * 10 + def(a.cardUid).cost);
+    return by(plays, (a) => def(a.cardUid).cost); // efficient: spend the most Rune Power first
+  }
+  if (!attacks.length) return end;
+  const hearth = attacks.find((a) => a.target.kind === "hearth");
+  const unitAtk = attacks.filter((a) => a.target.kind === "unit");
+  const trade = (a: (typeof attacks)[number]) => {
+    const att = unitOf(s, a.attackerUid);
+    const tgt = a.target.kind === "unit" ? unitOf(s, a.target.uid) : null;
+    if (!tgt) return -1;
+    const kills = unitAttack(att) >= unitHealth(tgt);
+    const survives = hasKeyword(att, "ranged") || unitAttack(tgt) < unitHealth(att);
+    return (kills ? 2 : 0) + (survives ? 1 : 0) + CARD_DEFS[tgt.baseId].cost / 10;
+  };
+  if (policy === "aggressive") return hearth ?? by(unitAtk, (a) => -unitHealth(unitOf(s, (a.target as { uid: string }).uid)));
+  if (policy === "defensive") {
+    const good = unitAtk.filter((a) => trade(a) >= 2);
+    if (good.length) return by(good, trade);
+    const foes = s.players[side === "player" ? "ai" : "player"].board.length;
+    return hearth && foes === 0 ? hearth : end;
+  }
+  // efficient: take clean kills (kill and survive), otherwise pressure the Hearth
+  const clean = unitAtk.filter((a) => trade(a) >= 3);
+  if (clean.length) return by(clean, trade);
+  return hearth ?? by(unitAtk, trade);
+}
+
+function runPolicyTurn(s: BattleState, side: Side, policy: Policy, r: { rng: number }): BattleState[] {
+  const steps: BattleState[] = [];
+  let cur = s;
+  for (let i = 0; i < 40 && !cur.winner && cur.active === side; i++) {
+    cur = applyAction(cur, choosePolicyAction(cur, side, policy, r));
     steps.push(cur);
   }
   if (!cur.winner && cur.active === side) {
@@ -182,7 +251,7 @@ export function runBatch(spec: BatchSpec): BatchResult {
         const side = s.active;
         const avail = s.players[side].rune;
         const agent = agents[side];
-        const steps = agent === "random" ? runRandomTurn(s, side, rng, counters) : runAiTurn(s, side, agent);
+        const steps = agent === "random" ? runRandomTurn(s, side, rng, counters) : (POLICIES as string[]).includes(agent) ? runPolicyTurn(s, side, agent as Policy, rng) : runAiTurn(s, side, agent as Difficulty);
         if (steps.length > 40) res.actionCapHits++;
         for (const st of steps) {
           const errs = checkInvariants(st);

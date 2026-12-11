@@ -1,0 +1,95 @@
+{
+  "suite": "core",
+  "profile": "m1c-hp2",
+  "seedset": "holdout",
+  "profileNote": "Vanguard and Freyja +2 health / −1 attack (with M1C attack floor and duplicate-keyword rules)",
+  "scale": 1,
+  "developedCardsInDeckA": 0,
+  "id": "FP-WB",
+  "group": "core",
+  "label": "Starter Warband mirror, Jarl",
+  "seed": 503004,
+  "games": 1000,
+  "completed": 1000,
+  "winsA": 499,
+  "winsB": 501,
+  "draws": 0,
+  "firstWins": 523,
+  "secondWins": 477,
+  "turns": {
+    "avg": 21.751,
+    "median": 21,
+    "max": 53
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.6598744389085132,
+  "netHearthDamage": {
+    "toA": 15.292,
+    "toB": 15.262
+  },
+  "cards": {
+    "norse_shieldmaiden": {
+      "deployedGames": 1562,
+      "deployments": 2656,
+      "winsWhenDeployed": 722
+    },
+    "young_ubba": {
+      "deployedGames": 1696,
+      "deployments": 2953,
+      "winsWhenDeployed": 843
+    },
+    "young_ragnar": {
+      "deployedGames": 1814,
+      "deployments": 3164,
+      "winsWhenDeployed": 916
+    },
+    "young_hvitserkr": {
+      "deployedGames": 1718,
+      "deployments": 2909,
+      "winsWhenDeployed": 876
+    },
+    "young_lagertha": {
+      "deployedGames": 1691,
+      "deployments": 2921,
+      "winsWhenDeployed": 864
+    },
+    "young_ivarr": {
+      "deployedGames": 1697,
+      "deployments": 2875,
+      "winsWhenDeployed": 825
+    },
+    "norse_spearman": {
+      "deployedGames": 1403,
+      "deployments": 1869,
+      "winsWhenDeployed": 712
+    },
+    "norse_archer": {
+      "deployedGames": 1419,
+      "deployments": 1911,
+      "winsWhenDeployed": 675
+    },
+    "young_bjorn": {
+      "deployedGames": 1722,
+      "deployments": 2984,
+      "winsWhenDeployed": 909
+    },
+    "norse_berserker": {
+      "deployedGames": 1374,
+      "deployments": 1807,
+      "winsWhenDeployed": 632
+    },
+    "young_sigurdr": {
+      "deployedGames": 1610,
+      "deployments": 2797,
+      "winsWhenDeployed": 811
+    }
+  },
+  "formations": {},
+  "ms": 72188
+}

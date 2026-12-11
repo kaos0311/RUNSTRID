@@ -1,0 +1,104 @@
+{
+  "suite": "fimbul",
+  "profile": "m1c-fw40-v1",
+  "seedset": "primary",
+  "profileNote": "SUPERSEDED: first Fimbulwinter implementation (per-turn, second player hit first) - asymmetry defect found in M1C",
+  "scale": 1,
+  "developedCardsInDeckA": 21,
+  "id": "FW-defdev-mirror",
+  "group": "fimbul",
+  "label": "Defensive developed mirror (Vanguard/Freyja), Jarl",
+  "seed": 3702,
+  "games": 1500,
+  "completed": 1500,
+  "winsA": 783,
+  "winsB": 717,
+  "draws": 0,
+  "firstWins": 789,
+  "secondWins": 711,
+  "turns": {
+    "avg": 28.240666666666666,
+    "median": 28,
+    "max": 47
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.547915618907207,
+  "netHearthDamage": {
+    "toA": 18.240666666666666,
+    "toB": 18.925333333333334
+  },
+  "cards": {
+    "norse_spearman": {
+      "deployedGames": 2082,
+      "deployments": 3192,
+      "winsWhenDeployed": 1046
+    },
+    "young_ubba": {
+      "deployedGames": 2641,
+      "deployments": 5041,
+      "winsWhenDeployed": 1252
+    },
+    "young_ragnar": {
+      "deployedGames": 2888,
+      "deployments": 6047,
+      "winsWhenDeployed": 1467
+    },
+    "draugr": {
+      "deployedGames": 2586,
+      "deployments": 5027,
+      "winsWhenDeployed": 1242
+    },
+    "norse_shieldmaiden": {
+      "deployedGames": 1873,
+      "deployments": 2922,
+      "winsWhenDeployed": 901
+    },
+    "jotunn_warrior": {
+      "deployedGames": 2670,
+      "deployments": 4012,
+      "winsWhenDeployed": 1349
+    },
+    "norse_hearthguard": {
+      "deployedGames": 2446,
+      "deployments": 4709,
+      "winsWhenDeployed": 1193
+    },
+    "young_lagertha": {
+      "deployedGames": 2430,
+      "deployments": 4756,
+      "winsWhenDeployed": 1287
+    },
+    "young_ivarr": {
+      "deployedGames": 1684,
+      "deployments": 1684,
+      "winsWhenDeployed": 779
+    },
+    "norse_seer": {
+      "deployedGames": 2093,
+      "deployments": 3161,
+      "winsWhenDeployed": 1004
+    },
+    "young_bjorn": {
+      "deployedGames": 2674,
+      "deployments": 5443,
+      "winsWhenDeployed": 1396
+    }
+  },
+  "formations": {
+    "united_by_oath": {
+      "activeGames": 2015,
+      "winsWhenActive": 1132
+    },
+    "strength_and_cunning": {
+      "activeGames": 740,
+      "winsWhenActive": 434
+    }
+  },
+  "ms": 213318
+}

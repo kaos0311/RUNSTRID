@@ -35,4 +35,12 @@ Fixtures: tests/fixtures/m1a-developed-save.json (serials 1,4,7 at L3 Vanguard; 
 m1a-impossible-save.json (rejected), m1a-not-json.json.
 
 ## Tests
-`cd frontend && yarn test` (Vitest, 64) · `cd backend && pytest` (8, isolated slots) · HUGINN: `npx vite-node scripts/huginn-suite.ts -- 1`; M1B experiments `scripts/huginn-1b.ts` (RULES levers default off).
+`cd frontend && yarn test` (Vitest, 79) · `cd backend && pytest` (9, isolated slots) · HUGINN: `npx vite-node scripts/huginn-suite.ts -- 1`; M1B experiments `scripts/huginn-1b.ts` (RULES levers default off).
+
+## Balance (M1C provisional default)
+- Second player +1 Rune Power on their first turn.
+- Vanguard and Freyja +3 HP / −1 Atk; Seer 1/3; Runecaster 2/3.
+- Development safeguards: attacking warriors keep ≥ 1 attack; no duplicate keywords. Breaching options are
+  shown as incompatible and copies developed under earlier rules are preserved.
+- Profiles in `frontend/src/game/data/balance.ts` (`m1a` rollback). Fimbulwinter is experimental and off.
+- HUGINN 1C: `scripts/huginn-1c.ts`. Report: MILESTONE_1C_AAR.md.

@@ -2,7 +2,7 @@ import type { AccomplishmentDef, GodDef, StatModifier } from "../types";
 
 // ARFR specializations — tactical sidegrades: every option trades something away.
 export const SPECIALIZATIONS: Record<string, StatModifier> = {
-  vanguard: { id: "vanguard", name: "Vanguard", text: "+1 health, −1 attack.", attack: -1, health: 1 },
+  vanguard: { id: "vanguard", name: "Vanguard", text: "+3 health, −1 attack.", attack: -1, health: 3 }, // M1C (M1A: +1/−1)
   raider: { id: "raider", name: "Raider", text: "+1 attack, −1 health.", attack: 1, health: -1 },
   warden: { id: "warden", name: "Warden", text: "Gains Guard, −1 attack.", attack: -1, health: 0, keyword: "guard" },
   skirmisher: { id: "skirmisher", name: "Skirmisher", text: "Gains Swift, −1 health.", attack: 0, health: -1, keyword: "swift" },
@@ -14,7 +14,7 @@ export const GODS: Record<string, GodDef> = {
   odin: { id: "odin", name: "Odin", pantheon: "aesir", domain: "Wisdom", text: "Gains Ranged, −1 attack.", attack: -1, health: 0, keyword: "ranged" },
   thor: { id: "thor", name: "Thor", pantheon: "aesir", domain: "Thunder", text: "+1 attack, −1 health.", attack: 1, health: -1 },
   tyr: { id: "tyr", name: "Týr", pantheon: "aesir", domain: "Law & sacrifice", text: "Gains Guard, −1 attack.", attack: -1, health: 0, keyword: "guard" },
-  freyja: { id: "freyja", name: "Freyja", pantheon: "vanir", domain: "Love & war", text: "+1 health, −1 attack.", attack: -1, health: 1 },
+  freyja: { id: "freyja", name: "Freyja", pantheon: "vanir", domain: "Love & war", text: "+3 health, −1 attack.", attack: -1, health: 3 }, // M1C (M1A: +1/−1)
   njordr: { id: "njordr", name: "Njörðr", pantheon: "vanir", domain: "Sea & wind", text: "Gains Swift, −1 health.", attack: 0, health: -1, keyword: "swift" },
 };
 

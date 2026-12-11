@@ -13,6 +13,9 @@ Investigate:
 Uses controlled, reproducible experiments with the baseline preserved (tag `milestone-1a-baseline`).
 No experimental change is adopted without founder approval. Ends with MILESTONE_1B_AAR.md.
 
+## M1C — Balance implementation & certification (done, see MILESTONE_1C_AAR.md)
+Partially certified. Next: founder decisions R-A to R-F → confirmation run → first human playtest round.
+
 ## M2 — Depth of play (gated: founder decisions on BF1 first-player compensation and BF2 sidegrade re-pricing, then HUGINN re-run)
 - Bespoke Trinity/Duality abilities (replacing, never stacking) with cooldowns.
 - Interactive MUNINN tutorial battle; on-board hints for beginners (toggleable).

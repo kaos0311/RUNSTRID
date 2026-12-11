@@ -149,6 +149,19 @@ Full specification and proposals: `FUND_DESIGN.md`.
 ## 10. Design assumptions & unresolved decisions
 - Formation bonuses are passive (attack / keyword) in M1; unique Trinity *abilities* are a later step.
 - The MÍMIR opponent uses undeveloped base cards (no formations) — fairness first; scaling TBD.
-- First player is chosen by the seeded RNG; second player receives +1 opening card.
+- First player is chosen by the seeded RNG. The second player receives +1 opening card and, from
+  M1C (provisional), +1 Rune Power on their first turn only.
+- M1C development safeguards:
+  - Ordinary attacking warriors keep at least 1 attack after development; a breaching option is
+    incompatible and disclosed, never clamped.
+  - No option may grant a keyword the card already has.
+  - Copies developed earlier keep their records and computed stats.
+  - Full compatibility table: `reports/m1c-compatibility.md`.
+- Specialization is not intended to be permanently irreversible. Earned retraining (RÚN, accomplishments,
+  resources) is a future design. Today a chosen specialization is locked by the client and the server
+  oath ledger. A future retraining action would be a new, server-validated ledger transition that appends
+  history, so SAGA keeps every accomplishment and the old specialization. No schema change is needed.
+- Divine mechanics should later express distinct tactical identities rather than only stat modifiers
+  (not in M1C). GUÐBAND stays permanent per copy, and the full outcome is shown before the oath.
 - Specialization is permanent once chosen (assumption; respec rules undecided).
 - Client-side combat results are trusted ONLY for local PvE progression.

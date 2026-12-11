@@ -1,0 +1,120 @@
+{
+  "suite": "combos",
+  "profile": "m1c",
+  "seedset": "primary",
+  "profileNote": "M1C provisional default (data files as shipped)",
+  "scale": 1,
+  "developedCardsInDeckA": 13,
+  "id": "CB-raider-thor",
+  "group": "combos",
+  "label": "raider + thor on every card where both are reachable-legal vs undeveloped base",
+  "seed": 3207,
+  "games": 800,
+  "completed": 800,
+  "winsA": 296,
+  "winsB": 504,
+  "draws": 0,
+  "firstWins": 394,
+  "secondWins": 406,
+  "turns": {
+    "avg": 21.2775,
+    "median": 21,
+    "max": 48
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.7109678576410338,
+  "netHearthDamage": {
+    "toA": 18.10375,
+    "toB": 13.435
+  },
+  "cards": {
+    "norse_shieldmaiden": {
+      "deployedGames": 1061,
+      "deployments": 1446,
+      "winsWhenDeployed": 489
+    },
+    "young_hvitserkr": {
+      "deployedGames": 1187,
+      "deployments": 1561,
+      "winsWhenDeployed": 606
+    },
+    "young_ragnar": {
+      "deployedGames": 1264,
+      "deployments": 1769,
+      "winsWhenDeployed": 660
+    },
+    "young_ubba": {
+      "deployedGames": 1158,
+      "deployments": 1592,
+      "winsWhenDeployed": 559
+    },
+    "jotunn_warrior": {
+      "deployedGames": 875,
+      "deployments": 875,
+      "winsWhenDeployed": 443
+    },
+    "norse_runecaster": {
+      "deployedGames": 1203,
+      "deployments": 1646,
+      "winsWhenDeployed": 590
+    },
+    "norse_hearthguard": {
+      "deployedGames": 1134,
+      "deployments": 1546,
+      "winsWhenDeployed": 560
+    },
+    "norse_berserker": {
+      "deployedGames": 1109,
+      "deployments": 1511,
+      "winsWhenDeployed": 553
+    },
+    "norse_seer": {
+      "deployedGames": 1059,
+      "deployments": 1393,
+      "winsWhenDeployed": 511
+    },
+    "young_ivarr": {
+      "deployedGames": 1180,
+      "deployments": 1647,
+      "winsWhenDeployed": 573
+    },
+    "young_bjorn": {
+      "deployedGames": 1217,
+      "deployments": 1677,
+      "winsWhenDeployed": 636
+    },
+    "norse_spearman": {
+      "deployedGames": 1113,
+      "deployments": 1500,
+      "winsWhenDeployed": 559
+    },
+    "young_sigurdr": {
+      "deployedGames": 1092,
+      "deployments": 1485,
+      "winsWhenDeployed": 571
+    },
+    "young_lagertha": {
+      "deployedGames": 1107,
+      "deployments": 1495,
+      "winsWhenDeployed": 581
+    },
+    "norse_archer": {
+      "deployedGames": 1106,
+      "deployments": 1463,
+      "winsWhenDeployed": 580
+    },
+    "draugr": {
+      "deployedGames": 770,
+      "deployments": 770,
+      "winsWhenDeployed": 398
+    }
+  },
+  "formations": {},
+  "ms": 53808
+}

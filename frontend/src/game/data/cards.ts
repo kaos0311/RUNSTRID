@@ -89,7 +89,7 @@ const defs: CardDef[] = [
   },
   {
     id: "norse_runecaster", name: "Norse Runecaster", group: "general", role: "Rune magic",
-    cost: 3, attack: 1, health: 3, keywords: [],
+    cost: 3, attack: 2, health: 3, keywords: [], // M1C (M1A: 1/3)
     text: "Active — Rune Bolt (2 rune, cooldown 2): deal 2 damage to the enemy Hearth.",
     active: {
       id: "rune_bolt", name: "Rune Bolt", text: "Deal 2 damage to the enemy Hearth.",
@@ -100,7 +100,7 @@ const defs: CardDef[] = [
   },
   {
     id: "norse_seer", name: "Norse Seer", group: "general", role: "Tactical foresight",
-    cost: 2, attack: 1, health: 2, keywords: [], text: "When played, draw 1 card.",
+    cost: 2, attack: 1, health: 3, keywords: [], text: "When played, draw 1 card.", // M1C (M1A: 1/2)
     onPlay: [{ kind: "draw", amount: 1 }],
     specializations: ["vanguard", "warden"], sagaTitle: "Seer of the Nine Paths", art: "/art/norse_seer.webp",
     flavor: "The bones fall. The path opens.",

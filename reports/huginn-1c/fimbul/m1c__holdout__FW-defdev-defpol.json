@@ -1,0 +1,104 @@
+{
+  "suite": "fimbul",
+  "profile": "m1c",
+  "seedset": "holdout",
+  "profileNote": "M1C provisional default (data files as shipped)",
+  "scale": 1,
+  "developedCardsInDeckA": 21,
+  "id": "FW-defdev-defpol",
+  "group": "fimbul",
+  "label": "Defensive developed mirror, defensive policy",
+  "seed": 503703,
+  "games": 1500,
+  "completed": 1500,
+  "winsA": 61,
+  "winsB": 34,
+  "draws": 1405,
+  "firstWins": 95,
+  "secondWins": 0,
+  "turns": {
+    "avg": 59.998666666666665,
+    "median": 60,
+    "max": 60
+  },
+  "stalledAtTurnLimit": 1405,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.07476911420845689,
+  "netHearthDamage": {
+    "toA": 15.139333333333333,
+    "toB": 15.29
+  },
+  "cards": {
+    "norse_shieldmaiden": {
+      "deployedGames": 2086,
+      "deployments": 2962,
+      "winsWhenDeployed": 58
+    },
+    "norse_hearthguard": {
+      "deployedGames": 2243,
+      "deployments": 3193,
+      "winsWhenDeployed": 71
+    },
+    "young_lagertha": {
+      "deployedGames": 1962,
+      "deployments": 2634,
+      "winsWhenDeployed": 57
+    },
+    "norse_spearman": {
+      "deployedGames": 1304,
+      "deployments": 1450,
+      "winsWhenDeployed": 27
+    },
+    "norse_seer": {
+      "deployedGames": 1287,
+      "deployments": 1432,
+      "winsWhenDeployed": 40
+    },
+    "young_ubba": {
+      "deployedGames": 572,
+      "deployments": 634,
+      "winsWhenDeployed": 30
+    },
+    "young_bjorn": {
+      "deployedGames": 2289,
+      "deployments": 3301,
+      "winsWhenDeployed": 71
+    },
+    "young_ragnar": {
+      "deployedGames": 765,
+      "deployments": 1005,
+      "winsWhenDeployed": 23
+    },
+    "jotunn_warrior": {
+      "deployedGames": 522,
+      "deployments": 637,
+      "winsWhenDeployed": 18
+    },
+    "young_ivarr": {
+      "deployedGames": 200,
+      "deployments": 200,
+      "winsWhenDeployed": 12
+    },
+    "draugr": {
+      "deployedGames": 5,
+      "deployments": 5,
+      "winsWhenDeployed": 0
+    }
+  },
+  "formations": {
+    "united_by_oath": {
+      "activeGames": 494,
+      "winsWhenActive": 12
+    },
+    "strength_and_cunning": {
+      "activeGames": 154,
+      "winsWhenActive": 7
+    }
+  },
+  "ms": 91198
+}

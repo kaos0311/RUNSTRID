@@ -1,0 +1,95 @@
+{
+  "suite": "core",
+  "profile": "m1a",
+  "seedset": "holdout",
+  "profileNote": "Milestone 1A/1B values (pre-M1C)",
+  "scale": 1,
+  "developedCardsInDeckA": 0,
+  "id": "FP-WB",
+  "group": "core",
+  "label": "Starter Warband mirror, Jarl",
+  "seed": 503004,
+  "games": 1000,
+  "completed": 1000,
+  "winsA": 495,
+  "winsB": 505,
+  "draws": 0,
+  "firstWins": 753,
+  "secondWins": 247,
+  "turns": {
+    "avg": 20.641,
+    "median": 19,
+    "max": 56
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.6745202468509595,
+  "netHearthDamage": {
+    "toA": 15.003,
+    "toB": 14.79
+  },
+  "cards": {
+    "norse_shieldmaiden": {
+      "deployedGames": 1452,
+      "deployments": 2358,
+      "winsWhenDeployed": 679
+    },
+    "young_ubba": {
+      "deployedGames": 1654,
+      "deployments": 2804,
+      "winsWhenDeployed": 833
+    },
+    "young_ragnar": {
+      "deployedGames": 1789,
+      "deployments": 3033,
+      "winsWhenDeployed": 901
+    },
+    "young_hvitserkr": {
+      "deployedGames": 1660,
+      "deployments": 2759,
+      "winsWhenDeployed": 855
+    },
+    "young_lagertha": {
+      "deployedGames": 1632,
+      "deployments": 2756,
+      "winsWhenDeployed": 839
+    },
+    "young_ivarr": {
+      "deployedGames": 1643,
+      "deployments": 2702,
+      "winsWhenDeployed": 794
+    },
+    "norse_spearman": {
+      "deployedGames": 1264,
+      "deployments": 1655,
+      "winsWhenDeployed": 642
+    },
+    "norse_archer": {
+      "deployedGames": 1294,
+      "deployments": 1704,
+      "winsWhenDeployed": 617
+    },
+    "young_bjorn": {
+      "deployedGames": 1690,
+      "deployments": 2873,
+      "winsWhenDeployed": 890
+    },
+    "norse_berserker": {
+      "deployedGames": 1260,
+      "deployments": 1637,
+      "winsWhenDeployed": 601
+    },
+    "young_sigurdr": {
+      "deployedGames": 1441,
+      "deployments": 2427,
+      "winsWhenDeployed": 731
+    }
+  },
+  "formations": {},
+  "ms": 65508
+}

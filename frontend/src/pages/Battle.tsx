@@ -165,6 +165,13 @@ function BattleRoot({ save }: { save: GameSave }) {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4" data-testid="battle-board">
       <div className="space-y-3">
+        {RULES.suddenDeathFromTurn > 0 && battle.turn >= RULES.suddenDeathFromTurn - RULES.suddenDeathWarningTurns && (
+          <div className="carved px-3 py-2 text-sm text-rune" data-testid="battle-fimbulwinter-banner">
+            {battle.turn >= RULES.suddenDeathFromTurn
+              ? "Fimbulwinter: at the start of every round both Hearths suffer the same, rising frost damage."
+              : `Fimbulwinter approaches: from turn ${RULES.suddenDeathFromTurn} (now ${battle.turn}), both Hearths suffer rising frost damage at the start of every round.`}
+          </div>
+        )}
         {/* Enemy */}
         <SideBar side="ai" hearth={foe.hearth} rune={foe.rune} runeMax={foe.runeMax} deck={foe.deck.length} hand={foe.hand.length} targetable={!!attacker && canHitHearth} onHearth={() => attacker && act({ type: "attack", side: "player", attackerUid: attacker.uid, target: { kind: "hearth" } })} active={battle.active === "ai"} />
         <BoardRow testId="ai-board">

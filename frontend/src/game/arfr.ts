@@ -32,8 +32,14 @@ export interface DevelopedProfile {
   attack: number;
   health: number;
   keywords: Keyword[];
+  /** True when no development rule is breached. Combat always uses the computed stats, so copies
+   *  developed under earlier rules keep working (earned progression is never invalidated). */
   valid: boolean;
+  /** Player-facing reasons this combination is incompatible (empty when valid). */
+  blockers: string[];
 }
+
+const KW_NAME: Record<Keyword, string> = { guard: "Guard", swift: "Swift", ranged: "Ranged" };
 
 /** Combat stats derived from base card + specialization + affiliation. Kept separate from cosmetics. */
 export function developedProfile(baseId: string, specialization: string | null, affiliation: string | null): DevelopedProfile {
@@ -45,13 +51,21 @@ export function developedProfile(baseId: string, specialization: string | null, 
   let attack = def.attack;
   let health = def.health;
   const keywords = new Set<Keyword>(def.keywords);
+  const blockers: string[] = [];
   for (const m of mods) {
     if (!m) continue;
     attack += m.attack;
     health += m.health;
-    if (m.keyword) keywords.add(m.keyword);
+    if (m.keyword) {
+      if (keywords.has(m.keyword) && DEVELOPMENT_RULES.blockRedundantKeywords)
+        blockers.push(`Incompatible: ${m.name} grants ${KW_NAME[m.keyword]}, which this card already has — its tradeoff would buy nothing.`);
+      keywords.add(m.keyword);
+    }
   }
-  return { attack, health, keywords: [...keywords], valid: attack >= 0 && health >= 1 };
+  const floor = def.attack >= 1 && !def.nonAttacking ? DEVELOPMENT_RULES.minDevelopedAttack : 0;
+  if (attack < floor) blockers.push(`Incompatible: would reduce attack to ${attack}; attacking warriors keep at least ${floor} attack.`);
+  if (health < 1) blockers.push("Incompatible: would reduce health below 1.");
+  return { attack, health, keywords: [...keywords], valid: blockers.length === 0, blockers };
 }
 
 function stamp(copy: CardCopy, kind: string, text: string, now: string): CardCopy {
@@ -64,10 +78,10 @@ export function specializationOptions(copy: CardCopy) {
     const spec = SPECIALIZATIONS[id];
     const prof = developedProfile(copy.base_id, id, copy.development.affiliation);
     let reason: string | null = null;
-    if (copy.development.specialization) reason = "Specialization already chosen (permanent).";
+    if (copy.development.specialization) reason = "Specialization already chosen. Earned retraining is planned (RÚN) but not yet available.";
     else if (copy.development.level < DEVELOPMENT_RULES.specializationLevel)
       reason = `Requires level ${DEVELOPMENT_RULES.specializationLevel}.`;
-    else if (!prof.valid) reason = "Would reduce health below 1 or attack below 0.";
+    else if (!prof.valid) reason = prof.blockers.join(" ");
     return { spec, allowed: reason === null, reason, preview: prof };
   });
 }
@@ -83,11 +97,14 @@ export function chooseSpecialization(copy: CardCopy, specId: string, now: string
 export function affiliationOptions(copy: CardCopy) {
   return Object.values(GODS).map((god) => {
     const prof = developedProfile(copy.base_id, copy.development.specialization, god.id);
+    // Only blockers introduced by this god count (a copy developed under earlier rules stays usable).
+    const prior = new Set(developedProfile(copy.base_id, copy.development.specialization, null).blockers);
+    const own = prof.blockers.filter((b) => !prior.has(b));
     let reason: string | null = null;
     if (copy.development.affiliation) reason = "Divine affiliation is permanent and already sworn.";
     else if (copy.development.level < DEVELOPMENT_RULES.affiliationLevel)
       reason = `Requires level ${DEVELOPMENT_RULES.affiliationLevel}.`;
-    else if (!prof.valid) reason = "Would reduce health below 1 or attack below 0.";
+    else if (own.length) reason = own.join(" ");
     return { god, allowed: reason === null, reason, preview: prof };
   });
 }

@@ -1,0 +1,108 @@
+{
+  "suite": "formation",
+  "profile": "m1c-tri1",
+  "seedset": "primary",
+  "profileNote": "Trinities reduced (Raven/Brotherhood +1 attack; Iron Bloodline Guard only)",
+  "scale": 1,
+  "developedCardsInDeckA": 21,
+  "id": "FO-duo-onoff",
+  "group": "formation",
+  "label": "Duality-ready warband (L2): ON vs OFF, identical decks",
+  "seed": 3403,
+  "games": 1500,
+  "completed": 1500,
+  "winsA": 844,
+  "winsB": 656,
+  "draws": 0,
+  "firstWins": 796,
+  "secondWins": 704,
+  "turns": {
+    "avg": 21.156666666666666,
+    "median": 20,
+    "max": 53
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.670943367794503,
+  "netHearthDamage": {
+    "toA": 13.574666666666667,
+    "toB": 16.74266666666667
+  },
+  "cards": {
+    "young_sigurdr": {
+      "deployedGames": 2366,
+      "deployments": 4006,
+      "winsWhenDeployed": 1185
+    },
+    "young_ivarr": {
+      "deployedGames": 2554,
+      "deployments": 4364,
+      "winsWhenDeployed": 1249
+    },
+    "young_hvitserkr": {
+      "deployedGames": 2527,
+      "deployments": 4223,
+      "winsWhenDeployed": 1276
+    },
+    "young_lagertha": {
+      "deployedGames": 2468,
+      "deployments": 4313,
+      "winsWhenDeployed": 1256
+    },
+    "norse_berserker": {
+      "deployedGames": 2031,
+      "deployments": 2697,
+      "winsWhenDeployed": 952
+    },
+    "norse_spearman": {
+      "deployedGames": 2023,
+      "deployments": 2659,
+      "winsWhenDeployed": 1014
+    },
+    "norse_shieldmaiden": {
+      "deployedGames": 2322,
+      "deployments": 3995,
+      "winsWhenDeployed": 1047
+    },
+    "young_ubba": {
+      "deployedGames": 2558,
+      "deployments": 4330,
+      "winsWhenDeployed": 1263
+    },
+    "young_ragnar": {
+      "deployedGames": 2645,
+      "deployments": 4508,
+      "winsWhenDeployed": 1356
+    },
+    "norse_archer": {
+      "deployedGames": 2085,
+      "deployments": 2681,
+      "winsWhenDeployed": 1007
+    },
+    "young_bjorn": {
+      "deployedGames": 2583,
+      "deployments": 4329,
+      "winsWhenDeployed": 1355
+    }
+  },
+  "formations": {
+    "brothers_in_arms": {
+      "activeGames": 582,
+      "winsWhenActive": 396
+    },
+    "strength_and_cunning": {
+      "activeGames": 527,
+      "winsWhenActive": 393
+    },
+    "united_by_oath": {
+      "activeGames": 652,
+      "winsWhenActive": 483
+    }
+  },
+  "ms": 100007
+}

@@ -15,10 +15,14 @@ export const RULES = {
   // HUGINN experiments switch them on in-process; none is adopted without founder approval.
   /** First player does not draw on the opening turn. */
   firstPlayerSkipsFirstDraw: false as boolean,
-  /** One-time extra Rune Power on the second player's first turn (0 = off). */
-  secondPlayerFirstTurnRune: 0 as number,
-  /** Anti-stall: from this total turn, the active side's Hearth takes escalating damage at turn start (0 = off). */
+  /** M1C PROVISIONAL DEFAULT: one-time +1 Rune Power on the second player's first turn (M1A value: 0). */
+  secondPlayerFirstTurnRune: 1 as number,
+  /** EXPERIMENTAL Fimbulwinter (anti-stall, default OFF). From this total turn (each side's turn counts as one;
+   *  a round is two turns), the active side's Hearth takes escalating damage at the start of its turn:
+   *  1,1,2,2,3,3,… so both sides receive an identical sequence. */
   suddenDeathFromTurn: 0 as number,
+  /** Fimbulwinter advance warning: logged this many turns before activation (provisional: 10 → turn 30). */
+  suddenDeathWarningTurns: 10 as number,
 } as const;
 
 export const SAVE_VERSION = 1;
@@ -31,6 +35,11 @@ export const DEVELOPMENT_RULES = {
   specializationLevel: 2,
   affiliationLevel: 3,
   sagaTitleLevel: 4,
+  /** M1C: minimum attack after development for ordinary attacking warriors (cards with base attack ≥ 1
+   *  that are not flagged nonAttacking). An option that would breach it is incompatible, never clamped. */
+  minDevelopedAttack: 1 as number,
+  /** M1C: an option may not grant a keyword the card already has (no penalty without benefit). */
+  blockRedundantKeywords: true as boolean,
 } as const;
 
 export const FORMATION_RULES = {

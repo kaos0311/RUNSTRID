@@ -1,0 +1,95 @@
+{
+  "suite": "core",
+  "profile": "m1c-hp2",
+  "seedset": "primary",
+  "profileNote": "Vanguard and Freyja +2 health / −1 attack (with M1C attack floor and duplicate-keyword rules)",
+  "scale": 1,
+  "developedCardsInDeckA": 0,
+  "id": "FP-WB",
+  "group": "core",
+  "label": "Starter Warband mirror, Jarl",
+  "seed": 3004,
+  "games": 1000,
+  "completed": 1000,
+  "winsA": 520,
+  "winsB": 480,
+  "draws": 0,
+  "firstWins": 552,
+  "secondWins": 448,
+  "turns": {
+    "avg": 21.626,
+    "median": 21,
+    "max": 56
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.6629868663827667,
+  "netHearthDamage": {
+    "toA": 14.979,
+    "toB": 15.609
+  },
+  "cards": {
+    "young_sigurdr": {
+      "deployedGames": 1574,
+      "deployments": 2665,
+      "winsWhenDeployed": 784
+    },
+    "young_lagertha": {
+      "deployedGames": 1651,
+      "deployments": 2903,
+      "winsWhenDeployed": 841
+    },
+    "young_bjorn": {
+      "deployedGames": 1737,
+      "deployments": 2994,
+      "winsWhenDeployed": 920
+    },
+    "young_ragnar": {
+      "deployedGames": 1797,
+      "deployments": 3086,
+      "winsWhenDeployed": 905
+    },
+    "norse_spearman": {
+      "deployedGames": 1373,
+      "deployments": 1834,
+      "winsWhenDeployed": 690
+    },
+    "norse_archer": {
+      "deployedGames": 1386,
+      "deployments": 1833,
+      "winsWhenDeployed": 688
+    },
+    "young_ivarr": {
+      "deployedGames": 1700,
+      "deployments": 2943,
+      "winsWhenDeployed": 837
+    },
+    "norse_berserker": {
+      "deployedGames": 1346,
+      "deployments": 1779,
+      "winsWhenDeployed": 622
+    },
+    "young_hvitserkr": {
+      "deployedGames": 1726,
+      "deployments": 2981,
+      "winsWhenDeployed": 875
+    },
+    "young_ubba": {
+      "deployedGames": 1689,
+      "deployments": 2923,
+      "winsWhenDeployed": 840
+    },
+    "norse_shieldmaiden": {
+      "deployedGames": 1565,
+      "deployments": 2728,
+      "winsWhenDeployed": 733
+    }
+  },
+  "formations": {},
+  "ms": 69107
+}

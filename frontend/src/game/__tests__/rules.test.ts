@@ -75,7 +75,7 @@ describe("ARFR development & duplicate independence", () => {
     const c = createStarterSave(NOW).cards[0];
     expect(() => chooseSpecialization(c, "vanguard", NOW)).toThrow(/level 2/);
     const s = chooseSpecialization(developed(c, 2), "vanguard", NOW);
-    expect(() => chooseSpecialization(s, "raider", NOW)).toThrow(/permanent/);
+    expect(() => chooseSpecialization(s, "raider", NOW)).toThrow(/already chosen/); // earned retraining: future (RÚN)
   });
 
   it("earns a saga title at level 4", () => {
@@ -97,11 +97,10 @@ describe("ARFR development & duplicate independence", () => {
     expect(developedProfile(styled.base_id, null, null)).toEqual(developedProfile(c.base_id, null, null));
   });
 
-  it("all specializations and gods are sidegrades (no net stat gain)", () => {
+  it("every specialization and god trades something away (value balance is certified by HUGINN, not by stat sums)", () => {
     for (const m of [...Object.values(SPECIALIZATIONS), ...Object.values(GODS)]) {
-      const net = m.attack + m.health;
-      if (m.keyword) expect(net).toBeLessThan(0);
-      else expect(net).toBe(0);
+      expect(m.attack < 0 || m.health < 0).toBe(true);
+      expect(m.attack > 0 || m.health > 0 || !!m.keyword).toBe(true);
     }
   });
 });

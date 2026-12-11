@@ -1,0 +1,120 @@
+{
+  "suite": "options",
+  "profile": "m1c-hp2",
+  "seedset": "holdout",
+  "profileNote": "Vanguard and Freyja +2 health / −1 attack (with M1C attack floor and duplicate-keyword rules)",
+  "scale": 1,
+  "developedCardsInDeckA": 19,
+  "id": "SP-vanguard",
+  "group": "options",
+  "label": "Specialization vanguard on every eligible card (L3) vs undeveloped base",
+  "seed": 503101,
+  "games": 1500,
+  "completed": 1500,
+  "winsA": 814,
+  "winsB": 686,
+  "draws": 0,
+  "firstWins": 752,
+  "secondWins": 748,
+  "turns": {
+    "avg": 23.490666666666666,
+    "median": 24,
+    "max": 48
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.6797202415351222,
+  "netHearthDamage": {
+    "toA": 16.792666666666666,
+    "toB": 17.704666666666668
+  },
+  "cards": {
+    "norse_shieldmaiden": {
+      "deployedGames": 2058,
+      "deployments": 2843,
+      "winsWhenDeployed": 904
+    },
+    "norse_runecaster": {
+      "deployedGames": 2399,
+      "deployments": 3355,
+      "winsWhenDeployed": 1144
+    },
+    "young_hvitserkr": {
+      "deployedGames": 2389,
+      "deployments": 3310,
+      "winsWhenDeployed": 1242
+    },
+    "norse_berserker": {
+      "deployedGames": 2129,
+      "deployments": 2927,
+      "winsWhenDeployed": 991
+    },
+    "young_lagertha": {
+      "deployedGames": 2315,
+      "deployments": 3232,
+      "winsWhenDeployed": 1182
+    },
+    "norse_archer": {
+      "deployedGames": 2162,
+      "deployments": 2993,
+      "winsWhenDeployed": 965
+    },
+    "norse_spearman": {
+      "deployedGames": 2138,
+      "deployments": 2899,
+      "winsWhenDeployed": 1058
+    },
+    "young_sigurdr": {
+      "deployedGames": 2100,
+      "deployments": 2950,
+      "winsWhenDeployed": 971
+    },
+    "young_ubba": {
+      "deployedGames": 2368,
+      "deployments": 3318,
+      "winsWhenDeployed": 1148
+    },
+    "norse_seer": {
+      "deployedGames": 2136,
+      "deployments": 2889,
+      "winsWhenDeployed": 1018
+    },
+    "young_ragnar": {
+      "deployedGames": 2505,
+      "deployments": 3537,
+      "winsWhenDeployed": 1322
+    },
+    "young_ivarr": {
+      "deployedGames": 2350,
+      "deployments": 3245,
+      "winsWhenDeployed": 1133
+    },
+    "young_bjorn": {
+      "deployedGames": 2383,
+      "deployments": 3326,
+      "winsWhenDeployed": 1292
+    },
+    "norse_hearthguard": {
+      "deployedGames": 2279,
+      "deployments": 3149,
+      "winsWhenDeployed": 1120
+    },
+    "draugr": {
+      "deployedGames": 1607,
+      "deployments": 1607,
+      "winsWhenDeployed": 731
+    },
+    "jotunn_warrior": {
+      "deployedGames": 1653,
+      "deployments": 1653,
+      "winsWhenDeployed": 917
+    }
+  },
+  "formations": {},
+  "ms": 135494
+}

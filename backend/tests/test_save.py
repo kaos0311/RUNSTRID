@@ -168,3 +168,21 @@ def test_profiles_are_isolated_by_slot(client, slot):
         assert client.get("/save", params={"slot": "BAD SLOT!"}).status_code == 422
     finally:
         client.delete("/save", params={"slot": other})
+
+
+def test_m1c_balance_keeps_earlier_saves_compatible(client, slot):
+    """M1C changed balance values only (save_version unchanged). A save holding copies developed under
+    M1A rules (e.g. Vanguard at old values, an affiliation now flagged incompatible) still validates,
+    stores and reloads unchanged, and its affiliations stay permanent."""
+    save = make_save()
+    develop(save["cards"][0], 3, 60, specialization="vanguard", affiliation="freyja")
+    develop(save["cards"][2], 3, 60, specialization=None, affiliation="tyr")
+    assert integrity_errors(GameSave.model_validate(save)) == []
+    r = client.put("/save", params={"slot": slot}, json=save)
+    assert r.status_code == 200, r.text
+    got = client.get("/save", params={"slot": slot}).json()
+    assert got["save_version"] == 1
+    assert [c["development"] for c in got["cards"]] == [c["development"] for c in save["cards"]]
+    changed = copy.deepcopy(got)
+    changed["cards"][0]["development"]["affiliation"] = "thor"
+    assert client.put("/save", params={"slot": slot}, json=changed).status_code == 422

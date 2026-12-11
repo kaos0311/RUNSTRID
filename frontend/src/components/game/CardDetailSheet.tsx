@@ -79,7 +79,7 @@ function Detail({ copy, save }: { copy: CardCopy; save: GameSave }) {
         </div>
       </div>
 
-      <Section title="ARFR · Specialization" note={`Unlocks at level ${DEVELOPMENT_RULES.specializationLevel}. Permanent sidegrade.`}>
+      <Section title="ARFR · Specialization" note={`Unlocks at level ${DEVELOPMENT_RULES.specializationLevel}. A sidegrade; each option shows its result. Earned retraining is planned but not yet available.`}>
         {d.specialization ? (
           <Badge data-testid="detail-specialization">{SPECIALIZATIONS[d.specialization].name} — {SPECIALIZATIONS[d.specialization].text}</Badge>
         ) : (
@@ -88,7 +88,8 @@ function Detail({ copy, save }: { copy: CardCopy; save: GameSave }) {
               <Button key={o.spec.id} variant="outline" disabled={!o.allowed || commit.isPending} onClick={() => tryDo(() => chooseSpecialization(copy, o.spec.id, nowIso()), `Trained as ${o.spec.name}.`)} data-testid={`spec-option-${o.spec.id}`} className="h-auto flex-col items-start py-2 whitespace-normal text-left">
                 <span className="font-semibold">{o.spec.name}</span>
                 <span className="text-[11px] text-ash">{o.spec.text}</span>
-                {o.reason && <span className="text-[10px] text-ash/80">{o.reason}</span>}
+                <span className="text-[11px] text-bone/80" data-testid={`spec-preview-${o.spec.id}`}>{previewText(o.preview)}</span>
+                {o.reason && <span className="text-[10px] text-ash/80" data-testid={`spec-reason-${o.spec.id}`}>{o.reason}</span>}
               </Button>
             ))}
           </div>
@@ -104,7 +105,8 @@ function Detail({ copy, save }: { copy: CardCopy; save: GameSave }) {
               <Button key={o.god.id} variant="outline" disabled={!o.allowed || commit.isPending} onClick={() => setPendingGod(o.god.id)} data-testid={`god-option-${o.god.id}`} className="h-auto flex-col items-start py-2 whitespace-normal text-left">
                 <span className="font-semibold">{o.god.name} <span className="text-ash font-normal">· {o.god.pantheon === "aesir" ? "Æsir" : "Vanir"}</span></span>
                 <span className="text-[11px] text-ash">{o.god.text}</span>
-                {o.reason && <span className="text-[10px] text-ash/80">{o.reason}</span>}
+                <span className="text-[11px] text-bone/80" data-testid={`god-preview-${o.god.id}`}>{previewText(o.preview)}</span>
+                {o.reason && <span className="text-[10px] text-ash/80" data-testid={`god-reason-${o.god.id}`}>{o.reason}</span>}
               </Button>
             ))}
           </div>
@@ -173,6 +175,11 @@ function Detail({ copy, save }: { copy: CardCopy; save: GameSave }) {
           ))}
         </div>
         <div className="text-[11px] text-ash mt-2">Keywords now: {prof.keywords.map((k) => KW_LABEL[k]).join(", ") || "none"}</div>
+        {!prof.valid && (
+          <div className="text-[11px] text-hearth mt-1" data-testid="detail-legacy-notice">
+            Developed under earlier rules ({prof.blockers.join(" ")}). Kept unchanged to preserve earned progression.
+          </div>
+        )}
       </Section>
 
       <Section title="Saga" note="This copy's permanent history.">
@@ -192,6 +199,21 @@ function Detail({ copy, save }: { copy: CardCopy; save: GameSave }) {
             <DialogTitle>Swear an eternal oath to {pendingGod ? GODS[pendingGod].name : ""}?</DialogTitle>
             <DialogDescription>Divine affiliation is permanent for this copy ({copyTag(copy)}). It can never be changed or removed. Other copies are unaffected.</DialogDescription>
           </DialogHeader>
+          {pendingGod && (() => {
+            const g = GODS[pendingGod];
+            const after = developedProfile(copy.base_id, d.specialization, g.id);
+            const def = CARD_DEFS[copy.base_id];
+            return (
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm" data-testid="god-confirm-summary">
+                <dt className="text-ash">Now</dt><dd data-testid="god-confirm-before">{previewText(prof)}</dd>
+                <dt className="text-ash">After</dt><dd className="text-bone" data-testid="god-confirm-after">{previewText(after)}</dd>
+                <dt className="text-ash">Benefit</dt><dd>{g.keyword ? `Gains ${KW_LABEL[g.keyword]}` : g.attack > 0 ? `+${g.attack} attack` : `+${g.health} health`}</dd>
+                <dt className="text-ash">Tradeoff</dt><dd>{[g.attack < 0 && `${g.attack} attack`, g.health < 0 && `${g.health} health`].filter(Boolean).join(", ") || "none"}</dd>
+                <dt className="text-ash">Abilities</dt><dd>{def.text} (unchanged)</dd>
+                <dt className="text-ash">Trinity</dt><dd>Counts as {g.pantheon === "aesir" ? "Æsir" : "Vanir"}: Trinity partners must share this pantheon.</dd>
+              </dl>
+            );
+          })()}
           <DialogFooter>
             <Button variant="ghost" onClick={() => setPendingGod(null)} data-testid="god-confirm-cancel">Not yet</Button>
             <Button
@@ -209,6 +231,11 @@ function Detail({ copy, save }: { copy: CardCopy; save: GameSave }) {
       </Dialog>
     </div>
   );
+}
+
+function previewText(p: { attack: number; health: number; keywords: string[] }) {
+  const kw = p.keywords.map((k) => KW_LABEL[k as keyof typeof KW_LABEL]).join(", ");
+  return `→ ${p.attack} attack / ${p.health} health${kw ? ` · ${kw}` : ""}`;
 }
 
 function Section({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {

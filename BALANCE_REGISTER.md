@@ -21,6 +21,28 @@ card values. Recommendations below await founder approval.
 | BF6 | Difficulty separation modest | Warrior > Novice 62.6 %; Jarl > Warrior 54.5 %; Jarl > Novice 68.3 % | Improve Jarl tactics (look-ahead), not stats | M2 candidate |
 | BF7 | Rune utilization | 70–78 % normal games | none | info |
 
+## Milestone 1C: provisional default `m1c` (MILESTONE_1C_AAR.md, `reports/huginn-1c/SUMMARY.md`)
+**Implemented** (rollback profile `m1a` in `data/balance.ts`; tag `milestone-1b-baseline`):
+- second player +1 Rune Power on their first turn;
+- Vanguard and Freyja +3 HP / −1 Atk;
+- Seer 1/3, Runecaster 2/3;
+- attack floor ≥ 1 for attacking warriors (incompatible, never clamped);
+- duplicate keywords blocked.
+
+**Certification (497,600 battles, primary + holdout seeds, MÍMIR and 4 scripted policies)**
+| Area | Result | Status |
+|---|---|---|
+| First / second player | 51.5–56.1 % (MÍMIR), 49.9–51.0 % (3 of 4 scripted policies) | certified |
+| Raider, Thor, Skirmisher | 47.8–51.7 % | certified |
+| Vanguard / Freyja (+3) | 69.7–70.8 % / 63.7–63.9 % | **not certified**: R-A (+2 HP gives 53.7–54.3 / 46.9–49.3) |
+| Random development vs undeveloped | 64.8–65.4 % | not certified (56–57 % with R-A) |
+| Opposed spec+god pairs | Vanguard+Thor 97 %, Raider+Freyja 89–91 % | defect D-5, recommendation R-B |
+| Odin / Warden / Týr / Njörðr | 59–60 / 39–40 / 6–7 / 42–44 % | Warden R-D (45.7–45.9 %); Týr D-9 |
+| Formations (defensive deck) | ON vs OFF 69–71 %, vs comparable deck 62–64 % | Duality-driven; R-C role keywords gives 48.7–53.5 % comparable |
+| Heroes | named mean 52.4 % vs general 46.1 % (substitution, Jarl); Björn and Ragnar 59–61 %; Runecaster 36–42 % | targeted review R-E |
+| Archetypes | defensive beats offensive 68–70 % (MÍMIR) | R-H |
+| Fimbulwinter (experimental) | fixed seat asymmetry; no effect on MÍMIR games | keep experimental (R-G) |
+
 ## Milestone 1B experiments (363,000 battles; `MILESTONE_1B_AAR.md`, `reports/huginn-1b/SUMMARY.md`)
 No value changed. Recommendations awaiting founder approval (recommended candidate = package **K2**):
 | Rec | Change | Evidence |
@@ -43,3 +65,5 @@ BF4 stalls come from Týr Guard plus health stacking, not Iron Bloodline's Guard
 In-app: Codex → HUGINN runs 50 live battles.
 M1B: `npx vite-node scripts/huginn-1b.ts -- --list | xargs -P 15 -L 1 sh -c 'npx vite-node scripts/huginn-1b.ts -- $0 $1 $2 1'`
 then `npx vite-node scripts/huginn-1b-report.ts`.
+M1C: `npx vite-node scripts/huginn-1c.ts -- --list | xargs -P 15 -L 1 sh -c 'npx vite-node scripts/huginn-1c.ts -- $0 $1 $2 $3 1'`
+then `npx vite-node scripts/huginn-1c-report.ts`. To compare any profile, run a job with that profile name.

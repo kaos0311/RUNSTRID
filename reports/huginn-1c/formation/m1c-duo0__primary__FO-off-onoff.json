@@ -1,0 +1,120 @@
+{
+  "suite": "formation",
+  "profile": "m1c-duo0",
+  "seedset": "primary",
+  "profileNote": "Dualities grant no bonus (Trinities unchanged): isolates the Duality contribution",
+  "scale": 1,
+  "developedCardsInDeckA": 21,
+  "id": "FO-off-onoff",
+  "group": "formation",
+  "label": "Trinity-ready warband (Raider/Thor): ON vs OFF, identical decks",
+  "seed": 3402,
+  "games": 1500,
+  "completed": 1500,
+  "winsA": 715,
+  "winsB": 785,
+  "draws": 0,
+  "firstWins": 667,
+  "secondWins": 833,
+  "turns": {
+    "avg": 16.848666666666666,
+    "median": 16,
+    "max": 44
+  },
+  "stalledAtTurnLimit": 0,
+  "actionCapHits": 0,
+  "invalidStates": 0,
+  "invalidSamples": [],
+  "exceptions": 0,
+  "exceptionSamples": [],
+  "illegalAttemptsRejected": 0,
+  "runeUtilization": 0.7295287512222818,
+  "netHearthDamage": {
+    "toA": 14.315333333333333,
+    "toB": 13.233333333333333
+  },
+  "cards": {
+    "norse_shieldmaiden": {
+      "deployedGames": 1846,
+      "deployments": 2816,
+      "winsWhenDeployed": 886
+    },
+    "young_ivarr": {
+      "deployedGames": 2066,
+      "deployments": 3120,
+      "winsWhenDeployed": 1015
+    },
+    "young_ragnar": {
+      "deployedGames": 2465,
+      "deployments": 3734,
+      "winsWhenDeployed": 1195
+    },
+    "young_hvitserkr": {
+      "deployedGames": 2044,
+      "deployments": 2983,
+      "winsWhenDeployed": 1152
+    },
+    "norse_archer": {
+      "deployedGames": 1602,
+      "deployments": 1954,
+      "winsWhenDeployed": 693
+    },
+    "young_sigurdr": {
+      "deployedGames": 1973,
+      "deployments": 2885,
+      "winsWhenDeployed": 1082
+    },
+    "young_ubba": {
+      "deployedGames": 2084,
+      "deployments": 3178,
+      "winsWhenDeployed": 951
+    },
+    "young_lagertha": {
+      "deployedGames": 1935,
+      "deployments": 2958,
+      "winsWhenDeployed": 990
+    },
+    "norse_berserker": {
+      "deployedGames": 1584,
+      "deployments": 1967,
+      "winsWhenDeployed": 679
+    },
+    "young_bjorn": {
+      "deployedGames": 2368,
+      "deployments": 3659,
+      "winsWhenDeployed": 1149
+    },
+    "norse_spearman": {
+      "deployedGames": 1491,
+      "deployments": 1844,
+      "winsWhenDeployed": 723
+    }
+  },
+  "formations": {
+    "strength_and_cunning": {
+      "activeGames": 251,
+      "winsWhenActive": 212
+    },
+    "brotherhood_of_steel": {
+      "activeGames": 79,
+      "winsWhenActive": 78
+    },
+    "united_by_oath": {
+      "activeGames": 283,
+      "winsWhenActive": 182
+    },
+    "brothers_in_arms": {
+      "activeGames": 322,
+      "winsWhenActive": 198
+    },
+    "ravens_gambit": {
+      "activeGames": 131,
+      "winsWhenActive": 126
+    },
+    "iron_bloodline": {
+      "activeGames": 73,
+      "winsWhenActive": 71
+    }
+  },
+  "ms": 74801
+}

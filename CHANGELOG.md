@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.4 — Milestone 1C: balance implementation & certification (2026-12-11)
+- Provisional default:
+  - second player +1 first-turn Rune Power;
+  - Vanguard and Freyja +3/−1;
+  - Seer 1/3, Runecaster 2/3;
+  - attack floor;
+  - duplicate-keyword block;
+  - full pre-commit disclosure.
+- Rollback profile `m1a`; tag `milestone-1b-baseline`.
+- Fimbulwinter fixed to round-based simultaneous frost with a warning; still off.
+- 497,600-battle certification and PLAYTEST_PROTOCOL.md. 79 + 9 tests.
+- Findings and recommendations R-A to R-H: MILESTONE_1C_AAR.md.
+
 ## 0.1.3 — Milestone 1B: HUGINN balance investigation (2026-12-11)
 - Founder FUND review decisions recorded (FUND_DESIGN §0, GAME_DESIGN, FOUNDING_CHARTER 17–23, ROADMAP).
 - Added default-off experiment levers (first-draw skip, second-player first-turn rune, Fimbulwinter),
