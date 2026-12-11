@@ -1,13 +1,26 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/lora";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-heading: 'Lora Variable', serif;
+    --font-sans: 'DM Sans Variable', sans-serif;
+    --color-iron: #0d0f12;
+    --color-panel: #15191e;
+    --color-slab: #1a2027;
+    --color-edge: #2e3842;
+    --color-bronze: #c99a45;
+    --color-gold: #dfb15b;
+    --color-bone: #e5e1d8;
+    --color-ash: #8f9ca8;
+    --color-hearth: #e05344;
+    --color-rune: #4ea8de;
+    --color-atk: #ff5e5b;
+    --color-hp: #2ec4b6;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,75 +59,54 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --animate-hearth-hit: hearth-hit 450ms ease-out;
+    --animate-rise: rise 320ms ease-out both;
 }
 
-:root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+@keyframes hearth-hit {
+    0% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(224, 83, 68, 0.0); }
+    25% { transform: translateX(-4px); box-shadow: 0 0 24px 4px rgba(224, 83, 68, 0.55); }
+    50% { transform: translateX(4px); }
+    100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(224, 83, 68, 0.0); }
+}
+@keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+:root, .dark {
+    --background: #0d0f12;
+    --foreground: #e5e1d8;
+    --card: #15191e;
+    --card-foreground: #f0ece1;
+    --popover: #15191e;
+    --popover-foreground: #f0ece1;
+    --primary: #c99a45;
+    --primary-foreground: #0e1116;
+    --secondary: #222b35;
+    --secondary-foreground: #f0ece1;
+    --muted: #1a2027;
+    --muted-foreground: #9aa5b1;
+    --accent: #2b3746;
+    --accent-foreground: #faf7ee;
+    --destructive: #e65050;
+    --border: #2e3842;
+    --input: #2e3842;
+    --ring: #c99a45;
+    --chart-1: #c99a45;
+    --chart-2: #4ea8de;
+    --chart-3: #2ec4b6;
+    --chart-4: #e05344;
+    --chart-5: #8f9ca8;
+    --radius: 0.375rem;
+    --sidebar: #15191e;
+    --sidebar-foreground: #f0ece1;
+    --sidebar-primary: #c99a45;
+    --sidebar-primary-foreground: #0e1116;
+    --sidebar-accent: #222b35;
+    --sidebar-accent-foreground: #f0ece1;
+    --sidebar-border: #2e3842;
+    --sidebar-ring: #c99a45;
 }
 
 @layer base {
@@ -123,8 +115,60 @@
     }
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(ellipse at top, rgba(201, 154, 69, 0.06), transparent 60%);
+    background-attachment: fixed;
     }
   html {
     @apply font-sans;
     }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
 }
+
+/* ---- Norse UI primitives ---- */
+.rune-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+  font-weight: 600;
+}
+.carved {
+  background: linear-gradient(180deg, #171c22, #12161b);
+  border: 1px solid var(--color-edge);
+  position: relative;
+}
+.carved::before, .carved::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(201, 154, 69, 0.55);
+  pointer-events: none;
+}
+.carved::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+.carved::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+.knot-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 154, 69, 0.6), transparent);
+}
+
+/* ---- Card frames (Infinite Forge; cosmetic only) ---- */
+.frame-iron { border: 2px solid #3a4550; }
+.frame-bronze { border: 2px solid #8a6a35; box-shadow: inset 0 0 0 1px rgba(201, 154, 69, 0.35); }
+.frame-silver { border: 2px solid #aeb8c2; box-shadow: inset 0 0 0 1px rgba(230, 236, 242, 0.25); }
+.frame-gilded { border: 2px solid #dfb15b; box-shadow: inset 0 0 0 1px #6b4f1e, 0 0 14px rgba(223, 177, 91, 0.35); }
+.bd-none { background-color: #1a2027; }
+.bd-ember { background-image: radial-gradient(circle at 50% 110%, rgba(224, 83, 68, 0.45), #1a2027 65%); }
+.bd-frost { background-image: radial-gradient(circle at 50% -10%, rgba(174, 210, 235, 0.35), #1a2027 65%); }
+.bd-aurora { background-image: linear-gradient(160deg, rgba(46, 196, 182, 0.35), rgba(88, 166, 255, 0.2) 40%, #1a2027 75%); }
+
+.game-card {
+  transition: transform 220ms ease-out, box-shadow 220ms ease-out, border-color 220ms ease-out;
+}
+.game-card:hover { transform: translateY(-3px); }
+.game-card[data-selected="true"] { box-shadow: 0 0 0 2px #ff8c42, 0 0 18px rgba(255, 140, 66, 0.45); }
+.game-card[data-actionable="true"] { box-shadow: 0 0 0 1px rgba(78, 168, 222, 0.8), 0 0 14px rgba(78, 168, 222, 0.35); }
+.game-card[data-targetable="true"] { box-shadow: 0 0 0 2px rgba(255, 140, 66, 0.7); cursor: crosshair; }

@@ -1,0 +1,172 @@
+{
+  "theme": "dark",
+  "project_name": "RÚNSTRÍÐ — War of the Nine Realms",
+  "emotional_archetype": "ARCHETYPE 5: LUXURY & MYTHIC DEPTH (Norse Grim-Fantasy, Dark Iron, Runic Bronze & Hearthfire)",
+  "fusion_concept": "Norse runic runestones + Dark fantasy tactical tabletop card engine (Hearthstone / MTG Arena / Gwent precision) + Medieval carved oak and beaten iron artisan UI",
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#0D0F12",
+        "on_bg": "#E5E1D8",
+        "on_bg_muted": "#8F9CA8",
+        "roles": {
+          "link": "#C69B56",
+          "error": "#E65050",
+          "success": "#4ECDC4",
+          "gold_rune": "#DFB15B",
+          "rune_blue": "#58A6FF"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#15191E",
+        "on_bg": "#F0ECE1",
+        "on_bg_muted": "#9AA5B1",
+        "roles": {
+          "border": "#2E3842",
+          "border_highlight": "#B58A43",
+          "badge_bg": "#222B35",
+          "hearth_red": "#E05344",
+          "rune_amber": "#E5A93C"
+        }
+      },
+      {
+        "name": "card_surface",
+        "kind": "solid",
+        "bg": "#1A2027",
+        "on_bg": "#FAF7EE",
+        "on_bg_muted": "#A2AFBD",
+        "roles": {
+          "attack_stat": "#FF5E5B",
+          "health_stat": "#2EC4B6",
+          "rune_cost": "#4EA8DE",
+          "accent_border": "#C99A45"
+        }
+      },
+      {
+        "name": "battlefield",
+        "kind": "solid",
+        "bg": "#101419",
+        "on_bg": "#EDEDE8",
+        "on_bg_muted": "#7B8896",
+        "roles": {
+          "slot_empty": "#1B222C",
+          "slot_hover": "#2B3746",
+          "targeting_glow": "#FF8C42"
+        }
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#DFB15B",
+        "on_bg": "#0E1116",
+        "on_bg_muted": "#2A2518"
+      },
+      {
+        "name": "hero",
+        "kind": "gradient",
+        "contrast_against": "#101317",
+        "guarantee": "scrim: linear-gradient(to bottom, rgba(13,15,18,0.7), rgba(13,15,18,0.95))",
+        "on_bg": "#FAF7EE",
+        "on_bg_muted": "#A8B4C0",
+        "roles": {
+          "link": "#E5BC6D",
+          "error": "#FF6B6B",
+          "success": "#5EEAD4"
+        }
+      }
+    ],
+    "accent": "#C99A45",
+    "on_accent": "#0E1116"
+  },
+  "typography": {
+    "font_family_heading": "Lora Variable, serif",
+    "font_family_sans": "DM Sans Variable, sans-serif",
+    "font_family_mono": "Geist Mono Variable, monospace",
+    "scale_px": {
+      "display": 56,
+      "h1": 44,
+      "h2": 32,
+      "h3": 22,
+      "body": 16,
+      "caption": 14
+    },
+    "letter_spacing": {
+      "headings": "-0.02em",
+      "runic_labels": "0.15em",
+      "body": "0.01em"
+    }
+  },
+  "entry_surfaces": {
+    "/": "dark iron mythic hub — title rune banner & campaign status header, central tactical quick-launch grid, interactive battle status summary right",
+    "/battle": "panoramic tactical battlefield — AI Hearth & 5-slot front top, player 5-slot board center, interactive 8-card player hand + action bar bottom, combat log & formation indicators sidebar",
+    "/collection": "armory vault — filter and sorting rune ribbons top, asymmetric 40-card identifiable grid center, sliding saga & per-copy development detail panel right",
+    "/deck-builder": "tactical war-table split — 40-copy filtered card reserve left, 30-card active deck builder center, Individual/Duality/Trinity formation validator & curve inspector right",
+    "/save": "runic chronicle vault — export/import JSON runes, automated save backups manager, battle history log"
+  },
+  "visual_enhancers": {
+    "knotwork_borders": "Subtle 1px carved borders with amber/bronze corner accents (border-amber-700/40)",
+    "runic_glow": "Soft luminous cyan (#4EA8DE) or gold (#DFB15B) box-shadow glows on actionable cards and active formations",
+    "tactile_hearth": "Glowing Hearth health orb (25 max HP) with pulsing flame animation during combat damage",
+    "formation_badges": "Distinct metallic runic insignias for Individual (Solo Valor), Duality (Twin Bond), and Trinity (Triumvirate of Asgard)"
+  },
+  "component_paths": {
+    "app_shell": "frontend/src/App.tsx",
+    "css_theme": "frontend/src/index.css",
+    "pages": {
+      "main_menu": "frontend/src/pages/MainMenu.tsx",
+      "battle_board": "frontend/src/pages/BattleBoard.tsx",
+      "collection_viewer": "frontend/src/pages/CollectionViewer.tsx",
+      "deck_builder": "frontend/src/pages/DeckBuilder.tsx",
+      "card_development": "frontend/src/pages/CardDevelopmentSheet.tsx",
+      "save_manager": "frontend/src/pages/SaveManager.tsx",
+      "rules_codex": "frontend/src/pages/RulesCodex.tsx"
+    },
+    "game_engine": {
+      "combat_engine": "frontend/src/game/combatEngine.ts",
+      "deck_validator": "frontend/src/game/deckValidator.ts",
+      "ai_mimir": "frontend/src/game/mimirAI.ts",
+      "card_database": "frontend/src/game/cardDatabase.ts",
+      "storage_service": "frontend/src/game/storageService.ts"
+    },
+    "ui_components": {
+      "card_item": "frontend/src/components/game/CardItem.tsx",
+      "hearth_display": "frontend/src/components/game/HearthDisplay.tsx",
+      "rune_bar": "frontend/src/components/game/RuneBar.tsx",
+      "formation_validator_panel": "frontend/src/components/game/FormationValidatorPanel.tsx",
+      "combat_log": "frontend/src/components/game/CombatLog.tsx",
+      "card_detail_modal": "frontend/src/components/game/CardDetailModal.tsx"
+    }
+  },
+  "image_urls": {
+    "hero_banner": "https://images.unsplash.com/photo-1757195792590-243d40612f6a?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "ragnar_portrait": "https://images.unsplash.com/photo-1615672969032-45c313ae0a2c?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "lagertha_portrait": "https://images.unsplash.com/photo-1724942909178-34cde28a4318?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "berserker_portrait": "https://images.unsplash.com/photo-1615672968435-95ade28e0b38?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "spearman_portrait": "https://images.unsplash.com/photo-1619797507204-40bbf8611bdd?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "runestone_sculpture": "https://images.unsplash.com/photo-1565942670438-ede6d60c368c?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "camp_warriors": "https://images.unsplash.com/photo-1773216344148-45afea590cf6?crop=entropy&cs=srgb&fm=jpg&q=85"
+  },
+  "instructions_to_main_agent": [
+    "Implement the full 16 base identities across the starter collection of 40 individually identifiable card copies with unique UUIDs, copy tracking, per-copy XP/leveling, sidegrade specializations, permanent GUÐBAND divine affiliations, and LOCAL rarity stats.",
+    "Engine separation: Keep game state/engine pure TypeScript under `src/game/` with turn steps, attack targeting, activated cooldown abilities, 5-slot front line, max hand size 8, 25 Hearth HP, and Rune Power scaling (1 to 10 max).",
+    "Deck validation logic: Strictly enforce 30-card deck requirement, compute Individual / Duality / Trinity formation eligibility rules, and provide clear visual breakdown reasons.",
+    "Provide adjustable MÍMIR AI difficulty (Novice, Skald, Jarl, Allfather) with automated attack simulation, board evaluation, and smart unit deployment.",
+    "Include automated combat and rules test runner button in Rules/Settings view for instant verification of mechanics.",
+    "Add complete save/export/import/backup functionality via localStorage and downloadable JSON.",
+    "Ensure every interactive element (cards, buttons, slot drops, filters, tabs, end turn) has explicit data-testid attributes for robust automated testing."
+  ],
+  "accessibility": {
+    "contrast_standard": "WCAG AA (4.5:1 minimum on all labels and body text, 3:1 on large 24px+ titles)",
+    "keyboard_navigation": "Full tab and enter/space support for card selection, slot placement, and button triggers",
+    "aria_roles": "Role=region for battlefield, role=grid for collection, aria-live for combat log announcements"
+  },
+  "motion": {
+    "card_hover": "scale 1.05 and translateY(-4px) with subtle 300ms ease-out",
+    "attack_animation": "spring impulse toward target slot then bounce back to grid slot",
+    "hearth_damage": "screen shake with pulsing red vignette"
+  }
+}
